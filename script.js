@@ -120,3 +120,63 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 });
+
+/* --- Cookie Consent LGPD --- */
+document.addEventListener('DOMContentLoaded', () => {
+    initCookieConsent();
+});
+
+function initCookieConsent() {
+    const consent = localStorage.getItem('cookie_consent');
+    if (consent === 'accepted') {
+        loadGoogleAnalytics();
+    } else if (!consent) {
+        showCookieBanner();
+    }
+}
+
+function loadGoogleAnalytics() {
+    const script1 = document.createElement('script');
+    script1.async = true;
+    script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-GN2RM4GVNP';
+    document.head.appendChild(script1);
+    
+    const script2 = document.createElement('script');
+    script2.innerHTML = 
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GN2RM4GVNP');
+    ;
+    document.head.appendChild(script2);
+}
+
+function showCookieBanner() {
+    const bannerHTML = 
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3><i class="fa-solid fa-cookie-bite" style="color: var(--first-color);"></i> Privacidade & Cookies</h3>
+                <p>Nós usamos cookies essenciais para o funcionamento do site e cookies analíticos para melhorar sua experiência. Escolha quais deseja permitir.</p>
+            </div>
+            <div class="cookie-buttons">
+                <a href="politica-de-cookies.html" class="cookie-btn cookie-link">Ver Política</a>
+                <button id="btn-reject-cookies" class="cookie-btn cookie-reject">Apenas Essenciais</button>
+                <button id="btn-accept-cookies" class="cookie-btn cookie-accept">Aceitar Todos</button>
+            </div>
+        </div>
+    </div>
+    ;
+    document.body.insertAdjacentHTML('beforeend', bannerHTML);
+
+    document.getElementById('btn-accept-cookies').addEventListener('click', () => {
+        localStorage.setItem('cookie_consent', 'accepted');
+        document.getElementById('cookie-banner').classList.add('hide');
+        loadGoogleAnalytics();
+    });
+
+    document.getElementById('btn-reject-cookies').addEventListener('click', () => {
+        localStorage.setItem('cookie_consent', 'rejected');
+        document.getElementById('cookie-banner').classList.add('hide');
+    });
+}
