@@ -1,4 +1,4 @@
-/* 
+ï»¿/* 
   Digital Objetiva - Interactivity & Animations 1.0
   Scroll Effects | Intersection Observer | Form Handling
 */
@@ -157,10 +157,10 @@ function showCookieBanner() {
         <div class="cookie-content">
             <div class="cookie-text">
                 <h3><i class="fa-solid fa-cookie-bite" style="color: var(--first-color);"></i> Privacidade & Cookies</h3>
-                <p>Nós usamos cookies essenciais para o funcionamento do site e cookies analíticos para melhorar sua experiência. Escolha quais deseja permitir.</p>
+                <p>NÃ³s usamos cookies essenciais para o funcionamento do site e cookies analÃ­ticos para melhorar sua experiÃªncia. Escolha quais deseja permitir.</p>
             </div>
             <div class="cookie-buttons">
-                <a href="politica-de-cookies.html" class="cookie-btn cookie-link">Ver Política</a>
+                <a href="politica-de-cookies.html" class="cookie-btn cookie-link">Ver PolÃ­tica</a>
                 <button id="btn-reject-cookies" class="cookie-btn cookie-reject">Apenas Essenciais</button>
                 <button id="btn-accept-cookies" class="cookie-btn cookie-accept">Aceitar Todos</button>
             </div>
