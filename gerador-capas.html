@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Capas para WhatsApp</title>
+    <!-- Fonte e Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- html2canvas para salvar a imagem automaticamente -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --first-color: #0EA5E9;
+            --title-color: #F1F5F9;
+            --text-color: #94A3B8;
+            --body-color: #060a12;
+            --container-bg: #0b1220;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #1e293b; /* Fundo escuro em volta do quadro */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        /* O Quadro Principal de 1080x1080 */
+        .canvas-1080 {
+            width: 1080px;
+            height: 1080px;
+            background-color: var(--body-color);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Zoom-out visual para caber em telas menores, mas mantém 1080p originais para o print */
+            transform: scale(0.6);
+            transform-origin: top center;
+            margin-bottom: -432px; /* Compensa o espaço que o scale reduz visualmente */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* O Card interno (inspirado no site) */
+        .service-card {
+            width: 920px;
+            height: 920px;
+            background: var(--container-bg);
+            border: 3px solid var(--first-color);
+            border-radius: 40px;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-icon {
+            font-size: 110px;
+            color: var(--first-color);
+            margin-bottom: 50px;
+        }
+
+        .card-title {
+            font-size: 72px;
+            color: var(--title-color);
+            font-weight: 600;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-size: 42px;
+            color: var(--text-color);
+            line-height: 1.6;
+            font-weight: 400;
+            max-width: 65%; /* Deixa um grande espaço na direita para o avatar */
+        }
+
+        .card-cta {
+            font-size: 38px;
+            color: var(--first-color);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: auto;
+        }
+
+        /* Espaço tracejado para você posicionar o Avatar no Canva/Photoshop depois */
+        .avatar-space {
+            position: absolute;
+            bottom: 60px;
+            right: 60px;
+            width: 350px;
+            height: 600px;
+            border: 4px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 28px;
+            font-weight: 500;
+            padding: 20px;
+        }
+
+        /* Barra de Controle (Fora da imagem gerada) */
+        .controls {
+            background: #0f172a;
+            padding: 1.5rem 3rem;
+            border-radius: 20px;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: var(--first-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Botões de Controle -->
+    <div class="controls">
+        <h2 style="color: white; font-size: 1.5rem; margin-right: 1rem;">Gerador de Capa</h2>
+        <button class="btn btn-outline" onclick="toggleAvatarSpace()">
+            <i class="fa-solid fa-eye-slash"></i> Ocultar Borda do Avatar
+        </button>
+        <button class="btn" onclick="downloadImage()">
+            <i class="fa-solid fa-download"></i> Baixar Capa 1080x1080
+        </button>
+    </div>
+
+    <!-- Container da Imagem -->
+    <div class="canvas-1080" id="capture-area">
+        <div class="service-card">
+            
+            <div class="card-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            
+            <h1 class="card-title">Suporte Remoto</h1>
+            
+            <p class="card-desc">
+                Assistência técnica à distância para o seu computador.<br><br>
+                Diagnóstico, remoção de vírus, instalação de softwares e otimização de sistema, com rapidez e sem sair de casa.
+            </p>
+            
+            <div class="card-cta">
+                Agendar atendimento <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <!-- Espaço reservado para o Avatar -->
+            <div class="avatar-space" id="avatar-space">
+                Espaço para o<br>seu Avatar<br>Cartoon<br><br><span style="font-size: 20px; font-weight: 400;">(Oculte essa borda<br>antes de baixar)</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Função para esconder a borda tracejada antes de baixar ou se quiser adicionar a arte em outro programa
+        function toggleAvatarSpace() {
+            const avatarSpace = document.getElementById('avatar-space');
+            if (avatarSpace.style.display === 'none') {
+                avatarSpace.style.display = 'flex';
+            } else {
+                avatarSpace.style.display = 'none';
+            }
+        }
+
+        // Função mágica para transformar o HTML em uma Imagem PNG e baixar!
+        function downloadImage() {
+            const captureArea = document.getElementById('capture-area');
+            
+            // Reverte o scale(0.6) para gerar a imagem na resolução completa de 1080p
+            const originalTransform = captureArea.style.transform;
+            captureArea.style.transform = 'scale(1)';
+
+            html2canvas(captureArea, {
+                width: 1080,
+                height: 1080,
+                scale: 1, // 1 = resolução exata do tamanho do elemento (1080x1080)
+                backgroundColor: '#060a12'
+            }).then(canvas => {
+                // Restaura o scale visual da tela
+                captureArea.style.transform = originalTransform;
+
+                // Cria o arquivo PNG
+                const link = document.createElement('a');
+                link.download = 'capa-suporte-remoto-whatsapp.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
