@@ -8,7 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- html2canvas para salvar a imagem automaticamente -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    
     <style>
         :root {
             --first-color: #0EA5E9;
@@ -16,14 +15,12 @@
             --body-color: #0b1220; /* Cor real de fundo do site */
             --container-bg: #0f172a; /* Fundo do card */
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
         }
-
         body {
             background-color: #1e293b; /* Fundo do editor, irrelevante para a imagem final */
             display: flex;
@@ -33,7 +30,6 @@
             padding: 2rem;
             gap: 2rem;
         }
-
         /* Barra de Controle (Fora da imagem) */
         .controls {
             background: #0f172a;
@@ -47,18 +43,15 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             z-index: 10;
         }
-
         .control-group {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
         }
-
         .control-group label {
             color: #94A3B8;
             font-weight: 500;
         }
-
         .control-group input {
             padding: 1rem;
             background: rgba(255,255,255,0.05);
@@ -68,11 +61,9 @@
             font-size: 1.2rem;
             outline: none;
         }
-        
         .control-group input:focus {
             border-color: var(--first-color);
         }
-
         .category-title {
             color: #F1F5F9;
             font-size: 1rem;
@@ -81,7 +72,6 @@
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: 0.25rem;
         }
-
         /* Grid de seleção de ícones */
         .icon-selector {
             display: flex;
@@ -91,13 +81,11 @@
             overflow-y: auto;
             padding-right: 10px;
         }
-        
         /* Custom scrollbar para o seletor de ícones */
         .icon-selector::-webkit-scrollbar { width: 8px; }
         .icon-selector::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
         .icon-selector::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
         .icon-selector::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
-
         .icon-btn {
             width: 45px;
             height: 45px;
@@ -112,20 +100,17 @@
             align-items: center;
             transition: 0.2s;
         }
-
         .icon-btn:hover { background: rgba(255,255,255,0.1); }
         .icon-btn.selected {
             border-color: var(--first-color);
             color: var(--first-color);
             background: rgba(14, 165, 233, 0.1);
         }
-
         .actions {
             display: flex;
             justify-content: flex-end;
             margin-top: 1rem;
         }
-
         .btn {
             padding: 1rem 2rem;
             background: var(--first-color);
@@ -141,7 +126,6 @@
             gap: 10px;
         }
         .btn:hover { background: #0284c7; }
-
         /* O Quadro Principal de 1080x1080 */
         .canvas-1080 {
             width: 1080px;
@@ -157,7 +141,6 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             padding: 80px; /* Margem em volta do card para a cor de fundo (body-color) aparecer corretamente */
         }
-
         /* O Card interno (inspirado no site) */
         .service-card {
             width: 100%;
@@ -174,13 +157,11 @@
             overflow: hidden;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
-
         .card-icon {
             font-size: 130px;
             color: var(--first-color);
             margin-bottom: 60px;
         }
-
         .card-title {
             font-size: 80px;
             color: var(--title-color);
@@ -188,45 +169,47 @@
             line-height: 1.2;
             max-width: 90%;
         }
-
     </style>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="img/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="img/favicon/android-chrome-512x512.png">
+    <link rel="manifest" href="img/favicon/site.webmanifest">
 </head>
 <body>
-
     <!-- Painel de Controle -->
     <div class="controls">
         <h2 style="color: white; font-size: 1.8rem; text-align: center; margin-bottom: 0.5rem;">Personalizar Capa</h2>
-        
         <div class="control-group">
             <label>Título do Serviço</label>
             <input type="text" id="title-input" value="Suporte Remoto" oninput="updateCard()">
         </div>
-
         <div class="control-group">
             <label>Selecione o Ícone (Role para ver mais)</label>
             <div id="icon-categories-container">
                 <!-- Injetado via JS -->
             </div>
         </div>
-
         <div class="actions">
             <button class="btn" onclick="downloadImage()">
                 <i class="fa-solid fa-download"></i> Baixar Capa 1080x1080
             </button>
         </div>
     </div>
-
     <!-- Container da Imagem (1080x1080 exatos) -->
     <div class="canvas-1080" id="capture-area">
         <div class="service-card">
             <div class="card-icon">
                 <i id="display-icon" class="fa-solid fa-headset"></i>
             </div>
-            
             <h1 class="card-title" id="display-title">Suporte Remoto</h1>
         </div>
     </div>
-
     <script>
         const iconCategories = {
             "Redes Sociais & Contato": [
@@ -292,23 +275,18 @@
                 'fa-solid fa-heart', 'fa-solid fa-fire', 'fa-solid fa-bolt', 'fa-solid fa-crown'
             ]
         };
-
         let selectedIcon = 'fa-solid fa-headset';
-
         function initIcons() {
             const container = document.getElementById('icon-categories-container');
-            
             for (const [categoryName, iconsArray] of Object.entries(iconCategories)) {
                 // Título da categoria
                 const title = document.createElement('div');
                 title.className = 'category-title';
                 title.innerText = categoryName;
                 container.appendChild(title);
-                
                 // Div para os ícones da categoria
                 const selector = document.createElement('div');
                 selector.className = 'icon-selector';
-                
                 iconsArray.forEach(iconClass => {
                     const btn = document.createElement('button');
                     btn.className = `icon-btn ${iconClass === selectedIcon ? 'selected' : ''}`;
@@ -316,29 +294,24 @@
                     btn.onclick = () => selectIcon(iconClass, btn);
                     selector.appendChild(btn);
                 });
-                
                 container.appendChild(selector);
             }
         }
-
         function selectIcon(iconClass, btnElement) {
             selectedIcon = iconClass;
             document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
             btnElement.classList.add('selected');
             updateCard();
         }
-
         function updateCard() {
             const titleVal = document.getElementById('title-input').value;
             document.getElementById('display-title').innerText = titleVal || 'Seu Título Aqui';
             document.getElementById('display-icon').className = selectedIcon;
         }
-
         function downloadImage() {
             const captureArea = document.getElementById('capture-area');
             const originalTransform = captureArea.style.transform;
             captureArea.style.transform = 'scale(1)'; // Reseta o zoom para gerar o canvas
-
             html2canvas(captureArea, {
                 width: 1080,
                 height: 1080,
@@ -347,15 +320,12 @@
             }).then(canvas => {
                 captureArea.style.transform = originalTransform; // Volta o zoom da interface
                 const link = document.createElement('a');
-                
                 const titleStr = document.getElementById('title-input').value.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
                 link.download = `capa-${titleStr || 'servico'}.png`;
-                
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             });
         }
-
         // Inicia o app
         initIcons();
     </script>
