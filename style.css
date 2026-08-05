@@ -406,9 +406,9 @@ img {
     .nav_item.dropdown { width: 100%; }
     .dropdown_toggle { justify-content: space-between !important; }
     
-    .dropdown_menu {
+    .dropdown_menu, .nav_item.dropdown:hover .dropdown_menu {
         position: static;
-        transform: none;
+        transform: none !important;
         width: 100%;
         background: transparent;
         border: none;
@@ -426,9 +426,11 @@ img {
         max-height: 1000px;
         opacity: 1;
         visibility: visible;
-        padding: 0.5rem 0 0.5rem 1rem;
-        margin-top: 0;
-        border: none;
+        padding: 1rem;
+        margin-top: 0.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
     }
     
     .nav_item.dropdown.active-dropdown .dropdown_icon { transform: rotate(180deg); color: var(--first-color); }
