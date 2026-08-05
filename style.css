@@ -172,6 +172,7 @@ img {
 }
 
 /* --- Header & Nav --- */
+/* ==== NEW MANUS IA STYLE NAV ==== */
 .header {
     width: 100%;
     background: rgba(8, 17, 31, 0.72);
@@ -184,64 +185,68 @@ img {
     border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
+.scroll-header {
+    background: rgba(8, 17, 31, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--premium-border);
+    box-shadow: 0 18px 45px rgba(2,6,23,0.24);
+}
+
 .nav {
     height: var(--header-height);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
 
 .nav_logo {
+    flex: 1;
     font-family: var(--title-font);
     font-size: 1.25rem;
     font-weight: var(--font-semi-bold);
     color: var(--title-color);
 }
+.nav_logo a { display: flex; align-items: center; gap: .75rem; width: max-content; }
+.nav_logo img { filter: drop-shadow(0 10px 18px rgba(14, 165, 233, 0.16)); }
+.nav_logo b { color: var(--first-color); }
+.nav_icon { display: none; }
 
-.nav_logo a {
+.nav_menu {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.nav_list {
     display: flex;
     align-items: center;
-    gap: .75rem;
+    gap: 1.5rem;
 }
 
-.nav_logo img {
-    filter: drop-shadow(0 10px 18px rgba(14, 165, 233, 0.16));
-}
-
-.nav_logo b {
-    color: var(--first-color);
-}
-
-@media screen and (max-width: 968px) {
-    .nav_menu {
-        position: fixed;
-        top: var(--header-height);
-        right: -100%;
-        width: 80%;
-        height: calc(100vh - var(--header-height));
-        background-color: var(--body-color);
-        padding: 4rem 2rem;
-        box-shadow: -4px 0 20px rgba(0,0,0,0.3);
-        transition: .4s;
-        border-left: 1px solid var(--glass-border);
-        display: flex;
-        flex-direction: column;
-        overflow-y: auto;
-    }
-}
-
-.nav_item {
-    margin-bottom: var(--mb-2-5);
+.nav_right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
 }
 
 .nav_link {
     color: var(--text-color);
     font-weight: var(--font-medium);
     transition: .3s;
-    font-size: var(--h3-font-size);
-    white-space: nowrap;
+    font-size: 0.95rem;
     display: flex;
     align-items: center;
+    padding: 0.4rem;
+    white-space: nowrap;
+}
+.nav_link:hover, .nav_link.active {
+    color: var(--first-color);
 }
 
 .nav_cta {
@@ -250,148 +255,167 @@ img {
     justify-content: center;
     color: #fff;
     background: linear-gradient(135deg, var(--secondary-color), #0ea5e9);
-    padding: .72rem 1rem;
-    border-radius: .5rem;
+    padding: .6rem 1.2rem;
+    border-radius: 99px;
     font-size: var(--small-font-size);
     font-weight: var(--font-semi-bold);
     box-shadow: 0 14px 30px rgba(16, 185, 129, 0.16);
+    transition: .3s;
 }
-
-.nav_cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 42px rgba(14, 165, 233, 0.22);
-}
-
-.nav_link:hover, .nav_link.active {
-    color: var(--first-color);
-}
+.nav_cta:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(14, 165, 233, 0.22); }
 
 .nav_toggle {
     font-size: 1.5rem;
     color: var(--title-color);
     cursor: pointer;
+    display: none;
+    z-index: 1000;
 }
+.nav_mobile_footer { display: none; }
 
-/* Show menu mobile */
-.show-menu {
-    right: 0;
-}
+/* -- Dropdown (Manus Style) -- */
+.nav_item.dropdown { position: relative; }
+.dropdown_icon { margin-left: .4rem; font-size: .7rem; transition: transform .3s ease; }
 
-/* --- Dropdown Manutenções --- */
-.nav_item.dropdown {
-    position: relative;
-}
-
-.dropdown_icon {
-    margin-left: .4rem;
-    font-size: .7rem;
-    transition: transform .3s ease;
-}
-
-/* Submenu oculto por padrão */
 .dropdown_menu {
-    list-style: none;
-    overflow: hidden;
-    max-height: 0;
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background: rgba(11, 18, 32, 0.92);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 12px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     opacity: 0;
-    transition: max-height .3s ease, opacity .25s ease;
+    visibility: hidden;
     pointer-events: none;
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
 }
 
-/* Links do submenu — mesmo visual dos nav_link normais, só menores */
-.dropdown_menu a {
-    display: block;
-    color: var(--text-color);
-    font-size: var(--normal-font-size);
-    font-weight: var(--font-medium);
-    transition: color .3s;
-    padding: .35rem 0;
-}
-
-.dropdown_menu a:hover {
-    color: var(--first-color);
-}
-
-/* Estado aberto (mobile via JS / desktop via hover) */
-.nav_item.dropdown.open .dropdown_menu,
 .nav_item.dropdown:hover .dropdown_menu {
-    max-height: 300px;
     opacity: 1;
+    visibility: visible;
     pointer-events: all;
+    transform: translateX(-50%) translateY(0);
+}
+.nav_item.dropdown:hover .dropdown_icon { transform: rotate(180deg); color: var(--first-color); }
+
+.dropdown_item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    transition: all .2s ease;
+}
+.dropdown_item:hover { background: rgba(255, 255, 255, 0.06); }
+
+.dropdown_item-icon {
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--first-color);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    transition: all .2s ease;
+}
+.dropdown_item:hover .dropdown_item-icon {
+    background: var(--first-color);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
 }
 
-.nav_item.dropdown.open .dropdown_icon,
-.nav_item.dropdown:hover .dropdown_icon {
-    transform: rotate(180deg);
-}
+.dropdown_item-text { display: flex; flex-direction: column; }
+.dropdown_item-title { color: var(--title-color); font-weight: var(--font-semi-bold); font-size: 0.95rem; margin-bottom: 2px; }
+.dropdown_item-desc { color: var(--text-color); font-size: 0.8rem; line-height: 1.4; }
 
 /* ---- MOBILE ---- */
-@media screen and (max-width: 968px) {
-    /* Oculta o título "Manutenções" no mobile */
-    .nav_item.dropdown .dropdown_toggle {
-        display: none !important;
+@media screen and (max-width: 1180px) {
+    .nav_toggle { display: block; }
+    .nav_cta_desktop { display: none; } 
+    .nav_right { flex: 0; }
+    
+    .nav_menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(8, 14, 25, 0.98);
+        backdrop-filter: blur(32px);
+        padding: 6rem 2rem 4rem;
+        transition: right .4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        z-index: 999;
+        overflow-y: auto;
     }
+    .nav_menu.show-menu { right: 0; }
 
-    /* O submenu vira a própria lista principal */
-    .nav_item.dropdown .dropdown_menu {
-        max-height: none !important;
-        opacity: 1 !important;
-        pointer-events: all !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        border: none !important;
-        background: transparent !important;
-        box-shadow: none !important;
+    .nav_list { flex-direction: column; gap: 0.5rem; width: 100%; align-items: flex-start; }
+    .nav_link { font-size: 1.35rem; font-weight: var(--font-bold); color: var(--title-color); padding: 0.75rem 0; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    
+    .nav_icon { display: inline-block; margin-right: 12px; font-size: 1.15rem; color: var(--first-color); }
+    
+    .nav_item { width: 100%; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .nav_item:last-child { border-bottom: none; }
+    
+    .nav_item.dropdown { width: 100%; }
+    
+    .dropdown_menu {
+        position: static;
+        transform: none;
+        width: 100%;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin-top: 0;
+        height: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: all 0.3s ease;
     }
+    
+    .nav_item.dropdown.active-dropdown .dropdown_menu {
+        height: auto;
+        opacity: 1;
+        visibility: visible;
+        padding: 1rem 0 1rem 1rem;
+        border-left: 2px solid var(--first-color);
+        margin-left: 1rem;
+        margin-top: 0.5rem;
+    }
+    
+    .nav_item.dropdown.active-dropdown .dropdown_icon { transform: rotate(180deg); color: var(--first-color); }
 
-    /* Cada item de lista vira um nav_item */
-    .nav_item.dropdown .dropdown_menu li {
-        margin-bottom: var(--mb-2-5) !important;
+    .dropdown_item { padding: 0.75rem 0; gap: 12px; }
+    .dropdown_item:hover { background: transparent; }
+    .dropdown_item-icon { width: 36px; height: 36px; font-size: 1rem; border-radius: 8px; }
+    .dropdown_item-title { font-size: 1rem; }
+    .dropdown_item-desc { font-size: 0.85rem; display: none; }
+    
+    .nav_mobile_footer {
+        display: block;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        width: 100%;
     }
-
-    /* Cada link vira um nav_link idêntico aos outros */
-    .nav_item.dropdown .dropdown_menu a {
-        color: var(--text-color) !important;
-        font-weight: var(--font-medium) !important;
-        font-size: var(--h3-font-size) !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-        border: none !important;
-    }
-
-    /* Remove a margem do container pai para não sobrar espaço */
-    .nav_item.dropdown {
-        margin-bottom: 0 !important;
-    }
+    .nav_mobile_footer .nav_cta { width: 100%; padding: 1.2rem; font-size: var(--normal-font-size); border-radius: 12px; }
 }
-
-/* ---- DESKTOP: dropdown flutuante limpo ---- */
-@media screen and (min-width: 969px) {
-    .nav_item.dropdown .dropdown_menu {
-        position: absolute;
-        top: calc(100% + .5rem);
-        left: 0;
-        min-width: 180px;
-        padding: .5rem 0;
-        z-index: 200;
-    }
-
-    .dropdown_menu a {
-        padding: .4rem .2rem;
-        white-space: nowrap;
-    }
-}
-
-/* Scroll header bg change */
-.scroll-header {
-    background: rgba(8, 17, 31, 0.92);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--premium-border);
-    box-shadow: 0 18px 45px rgba(2,6,23,0.24);
-}
-
 /* --- Hero --- */
 .hero {
     position: relative;
@@ -598,7 +622,7 @@ img {
     50% { border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%; transform: scale(1.1); }
 }
 
-/* --- Sobre Nós --- */
+/* --- Sobre NÃ³s --- */
 .sobre_content {
     display: grid;
     gap: 2.5rem;
@@ -659,7 +683,7 @@ img {
     transform: translateY(-5px);
 }
 
-/* --- Serviços --- */
+/* --- ServiÃ§os --- */
 .servicos_grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -717,7 +741,7 @@ img {
     transform: translateX(5px);
 }
 
-/* --- Serviços Expressos --- */
+/* --- ServiÃ§os Expressos --- */
 .expressos_grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1011,7 +1035,7 @@ img {
     gap: 2rem;
 }
 
-/* --- Presença Web --- */
+/* --- PresenÃ§a Web --- */
 .presenca-web {
     background:
         linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(16, 185, 129, 0.045)),
@@ -1283,7 +1307,7 @@ img {
     transform: translateY(-3px);
 }
 
-/* --- Horários Rodapé --- */
+/* --- HorÃ¡rios RodapÃ© --- */
 .footer_hours {
     margin-top: 1.5rem;
     text-align: center;
@@ -1797,3 +1821,8 @@ img {
         align-items: center;
     }
 }
+
+
+
+/* Utils */
+body.no-scroll { overflow: hidden; }

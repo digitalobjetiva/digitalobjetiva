@@ -1,4 +1,4 @@
-﻿/* 
+/* 
   Digital Objetiva - Interactivity & Animations 1.0
   Scroll Effects | Intersection Observer | Form Handling
 */
@@ -13,14 +13,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if(navToggle){
         navToggle.addEventListener('click', () =>{
             navMenu.classList.toggle('show-menu');
+            document.body.classList.toggle('no-scroll');
         });
     }
 
     // Fechar menu ao clicar em um link (exceto o toggle do dropdown)
     navLinks.forEach(n => n.addEventListener('click', () => {
         navMenu.classList.remove('show-menu');
+        document.body.classList.remove('no-scroll');
     }));
 
+    /* --- Mobile Dropdown Toggle --- */
+    const dropdownToggles = document.querySelectorAll('.dropdown_toggle');
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parent = toggle.parentElement;
+            parent.classList.toggle('active-dropdown');
+        });
+    });
 
     /* --- Scroll Header Background --- */
     function scrollHeader(){
@@ -142,17 +153,17 @@ function loadGoogleAnalytics() {
     document.head.appendChild(script1);
     
     const script2 = document.createElement('script');
-    script2.innerHTML = 
+    script2.innerHTML = `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-GN2RM4GVNP');
-    ;
+    `;
     document.head.appendChild(script2);
 }
 
 function showCookieBanner() {
-    const bannerHTML = 
+    const bannerHTML = `
     <div id="cookie-banner" class="cookie-banner">
         <div class="cookie-content">
             <div class="cookie-text">
@@ -166,7 +177,7 @@ function showCookieBanner() {
             </div>
         </div>
     </div>
-    ;
+    `;
     document.body.insertAdjacentHTML('beforeend', bannerHTML);
 
     document.getElementById('btn-accept-cookies').addEventListener('click', () => {
