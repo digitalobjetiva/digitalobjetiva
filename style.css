@@ -334,20 +334,8 @@ img {
 }
 .dropdown_item:hover { background: rgba(255, 255, 255, 0.06); }
 
-.dropdown_item-icon {
-    background: rgba(14, 165, 233, 0.1);
-    color: var(--first-color);
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    flex-shrink: 0;
-    transition: all .2s ease;
-}
-.dropdown_item:hover .dropdown_item-icon {
+
+.dropdown_item:hover .nav_icon_box {
     background: var(--first-color);
     color: #fff;
     box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
