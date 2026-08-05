@@ -13,8 +13,8 @@
         :root {
             --first-color: #0EA5E9;
             --title-color: #F1F5F9;
-            --body-color: #060a12;
-            --container-bg: #0b1220;
+            --body-color: #0b1220; /* Cor real de fundo do site */
+            --container-bg: #0f172a; /* Fundo do card */
         }
 
         * {
@@ -25,7 +25,7 @@
         }
 
         body {
-            background-color: #1e293b;
+            background-color: #1e293b; /* Fundo do editor, irrelevante para a imagem final */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -73,21 +73,39 @@
             border-color: var(--first-color);
         }
 
+        .category-title {
+            color: #F1F5F9;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.25rem;
+        }
+
         /* Grid de seleção de ícones */
         .icon-selector {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 10px;
         }
+        
+        /* Custom scrollbar para o seletor de ícones */
+        .icon-selector::-webkit-scrollbar { width: 8px; }
+        .icon-selector::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+        .icon-selector::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        .icon-selector::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
 
         .icon-btn {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             background: rgba(255,255,255,0.05);
             border: 2px solid transparent;
             border-radius: 8px;
             color: white;
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             cursor: pointer;
             display: flex;
             justify-content: center;
@@ -137,26 +155,28 @@
             transform-origin: top center;
             margin-bottom: -432px; /* Compensa o espaço que o scale reduz */
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            padding: 80px; /* Margem em volta do card para a cor de fundo (body-color) aparecer corretamente */
         }
 
         /* O Card interno (inspirado no site) */
         .service-card {
-            width: 920px;
-            height: 920px;
+            width: 100%;
+            height: 100%;
             background: var(--container-bg);
             border: 3px solid var(--first-color);
             border-radius: 40px;
-            padding: 100px 80px; /* Padding generoso */
+            padding: 100px 80px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start; /* Alinha o conteúdo no topo */
+            justify-content: flex-start;
             align-items: flex-start;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
 
         .card-icon {
-            font-size: 120px;
+            font-size: 130px;
             color: var(--first-color);
             margin-bottom: 60px;
         }
@@ -175,7 +195,7 @@
 
     <!-- Painel de Controle -->
     <div class="controls">
-        <h2 style="color: white; font-size: 1.8rem; text-align: center; margin-bottom: 1rem;">Personalizar Capa</h2>
+        <h2 style="color: white; font-size: 1.8rem; text-align: center; margin-bottom: 0.5rem;">Personalizar Capa</h2>
         
         <div class="control-group">
             <label>Título do Serviço</label>
@@ -183,9 +203,9 @@
         </div>
 
         <div class="control-group">
-            <label>Selecione o Ícone</label>
-            <div class="icon-selector" id="icon-selector">
-                <!-- Ícones injetados via JS -->
+            <label>Selecione o Ícone (Role para ver mais)</label>
+            <div id="icon-categories-container">
+                <!-- Injetado via JS -->
             </div>
         </div>
 
@@ -196,7 +216,7 @@
         </div>
     </div>
 
-    <!-- Container da Imagem -->
+    <!-- Container da Imagem (1080x1080 exatos) -->
     <div class="canvas-1080" id="capture-area">
         <div class="service-card">
             <div class="card-icon">
@@ -204,32 +224,66 @@
             </div>
             
             <h1 class="card-title" id="display-title">Suporte Remoto</h1>
-            
-            <!-- Resto do espaço (canto inferior direito) fica livre para o Avatar -->
         </div>
     </div>
 
     <script>
-        const icons = [
-            'fa-solid fa-headset', 'fa-solid fa-laptop-medical', 'fa-solid fa-gamepad', 
-            'fa-solid fa-microchip', 'fa-solid fa-code', 'fa-solid fa-chart-line',
-            'fa-solid fa-bullhorn', 'fa-solid fa-file-invoice', 'fa-solid fa-screwdriver-wrench',
-            'fa-solid fa-building', 'fa-solid fa-circle-info', 'fa-solid fa-lightbulb',
-            'fa-solid fa-shield-halved', 'fa-solid fa-rocket', 'fa-solid fa-desktop',
-            'fa-brands fa-whatsapp', 'fa-brands fa-instagram', 'fa-brands fa-google'
-        ];
+        const iconCategories = {
+            "Tecnologia & Manutenção": [
+                'fa-solid fa-headset', 'fa-solid fa-laptop-medical', 'fa-solid fa-laptop-code', 'fa-solid fa-desktop',
+                'fa-solid fa-microchip', 'fa-solid fa-memory', 'fa-solid fa-hard-drive', 'fa-solid fa-server',
+                'fa-solid fa-plug', 'fa-solid fa-screwdriver-wrench', 'fa-solid fa-wrench', 'fa-solid fa-hammer',
+                'fa-solid fa-battery-full', 'fa-solid fa-network-wired', 'fa-solid fa-wifi', 'fa-solid fa-shield-halved',
+                'fa-solid fa-bug', 'fa-solid fa-virus', 'fa-solid fa-terminal', 'fa-solid fa-gamepad'
+            ],
+            "Negócios & Serviços": [
+                'fa-solid fa-building', 'fa-solid fa-briefcase', 'fa-solid fa-chart-line', 'fa-solid fa-chart-pie',
+                'fa-solid fa-bullhorn', 'fa-solid fa-megaport', 'fa-solid fa-handshake', 'fa-solid fa-users',
+                'fa-solid fa-user-tie', 'fa-solid fa-file-invoice', 'fa-solid fa-file-contract', 'fa-solid fa-file-signature',
+                'fa-solid fa-pen-nib', 'fa-solid fa-lightbulb', 'fa-solid fa-magnifying-glass', 'fa-solid fa-shop',
+                'fa-solid fa-store', 'fa-solid fa-cart-shopping', 'fa-solid fa-truck-fast', 'fa-solid fa-wallet'
+            ],
+            "Comunicação & Mídias": [
+                'fa-solid fa-globe', 'fa-solid fa-envelope', 'fa-solid fa-phone', 'fa-solid fa-comment-dots',
+                'fa-solid fa-video', 'fa-solid fa-camera', 'fa-solid fa-image', 'fa-solid fa-music',
+                'fa-brands fa-whatsapp', 'fa-brands fa-instagram', 'fa-brands fa-facebook', 'fa-brands fa-youtube',
+                'fa-brands fa-tiktok', 'fa-brands fa-linkedin', 'fa-brands fa-google', 'fa-brands fa-windows',
+                'fa-brands fa-apple', 'fa-brands fa-android', 'fa-brands fa-aws', 'fa-brands fa-figma'
+            ],
+            "Geral & Web": [
+                'fa-solid fa-code', 'fa-solid fa-code-branch', 'fa-solid fa-rocket', 'fa-solid fa-cloud',
+                'fa-solid fa-star', 'fa-solid fa-heart', 'fa-solid fa-check-circle', 'fa-solid fa-thumbs-up',
+                'fa-solid fa-gear', 'fa-solid fa-sliders', 'fa-solid fa-lock', 'fa-solid fa-key',
+                'fa-solid fa-calendar-days', 'fa-solid fa-clock', 'fa-solid fa-location-dot', 'fa-solid fa-map'
+            ]
+        };
 
         let selectedIcon = 'fa-solid fa-headset';
 
         function initIcons() {
-            const selector = document.getElementById('icon-selector');
-            icons.forEach(iconClass => {
-                const btn = document.createElement('button');
-                btn.className = `icon-btn ${iconClass === selectedIcon ? 'selected' : ''}`;
-                btn.innerHTML = `<i class="${iconClass}"></i>`;
-                btn.onclick = () => selectIcon(iconClass, btn);
-                selector.appendChild(btn);
-            });
+            const container = document.getElementById('icon-categories-container');
+            
+            for (const [categoryName, iconsArray] of Object.entries(iconCategories)) {
+                // Título da categoria
+                const title = document.createElement('div');
+                title.className = 'category-title';
+                title.innerText = categoryName;
+                container.appendChild(title);
+                
+                // Div para os ícones da categoria
+                const selector = document.createElement('div');
+                selector.className = 'icon-selector';
+                
+                iconsArray.forEach(iconClass => {
+                    const btn = document.createElement('button');
+                    btn.className = `icon-btn ${iconClass === selectedIcon ? 'selected' : ''}`;
+                    btn.innerHTML = `<i class="${iconClass}"></i>`;
+                    btn.onclick = () => selectIcon(iconClass, btn);
+                    selector.appendChild(btn);
+                });
+                
+                container.appendChild(selector);
+            }
         }
 
         function selectIcon(iconClass, btnElement) {
@@ -248,18 +302,17 @@
         function downloadImage() {
             const captureArea = document.getElementById('capture-area');
             const originalTransform = captureArea.style.transform;
-            captureArea.style.transform = 'scale(1)';
+            captureArea.style.transform = 'scale(1)'; // Reseta o zoom para gerar o canvas
 
             html2canvas(captureArea, {
                 width: 1080,
                 height: 1080,
                 scale: 1, 
-                backgroundColor: '#060a12'
+                backgroundColor: '#0b1220' // Cor idêntica a --body-color do site
             }).then(canvas => {
-                captureArea.style.transform = originalTransform;
+                captureArea.style.transform = originalTransform; // Volta o zoom da interface
                 const link = document.createElement('a');
                 
-                // Trata o nome do arquivo com base no título atual
                 const titleStr = document.getElementById('title-input').value.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
                 link.download = `capa-${titleStr || 'servico'}.png`;
                 
