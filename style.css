@@ -1848,7 +1848,7 @@ body.no-scroll { overflow: hidden; }
     left: 50%;
     transform: translateX(-50%);
     width: 90%;
-    max-width: 800px;
+    max-width: 480px;
     background: rgba(8, 17, 31, 0.95);
     backdrop-filter: blur(20px);
     border: 1px solid var(--premium-border);
@@ -1869,17 +1869,15 @@ body.no-scroll { overflow: hidden; }
 }
 
 .cookie-content {
-    max-width: 1200px;
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 1.5rem;
 }
 
 .cookie-text {
-    flex: 1 1 600px;
+    width: 100%;
 }
 
 .cookie-text h3 {
@@ -1898,9 +1896,11 @@ body.no-scroll { overflow: hidden; }
 }
 
 .cookie-buttons {
+    width: 100%;
     display: flex;
     gap: 1rem;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
 }
 
