@@ -366,30 +366,58 @@ img {
         width: 85%;
         max-width: 400px;
         height: 100vh;
-        background: #060a12;
+        background: #ffffff;
         padding: 5rem 2rem 3rem;
-        transition: right 0.3s ease;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
         align-items: flex-start;
         z-index: 999;
         overflow-y: auto;
-        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
     }
     .nav_menu.show-menu { right: 0; }
 
-    .nav_list { flex-direction: column; gap: 0.5rem; width: 100%; align-items: flex-start; }
-    .nav_link { font-size: 1.1rem; font-weight: var(--font-medium); color: var(--title-color); padding: 0.75rem 0; width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; transition: color 0.3s ease; }
+    /* Change hamburger color to dark when menu is open so it's visible on white */
+    .nav_menu.show-menu + .nav_right .nav_toggle { color: #1f2937 !important; }
+
+    .nav_list { flex-direction: column; gap: 0; width: 100%; align-items: flex-start; }
     
-    .nav_icon { display: block !important; }
+    .nav_link { 
+        font-size: 1rem; 
+        font-weight: 500; 
+        color: #1f2937; 
+        padding: 0.75rem 0; 
+        width: 100%; 
+        display: flex; 
+        align-items: center; 
+        justify-content: flex-start; 
+        transition: none; 
+    }
     
     .nav_item { width: 100%; }
-    .nav_item:last-child { border-bottom: none; }
     
-    .nav_item.dropdown { width: 100%; }
-    .dropdown_toggle { justify-content: space-between !important; }
+    /* Dropdown container becomes a section */
+    .nav_item.dropdown { 
+        width: 100%; 
+        margin-top: 1rem; 
+        margin-bottom: 0.5rem; 
+    }
     
+    /* Make the dropdown toggle look like a subtle category header */
+    .dropdown_toggle { 
+        font-size: 0.75rem !important; 
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+        color: #9ca3af !important; 
+        font-weight: 700; 
+        padding-bottom: 0.2rem;
+        pointer-events: none; /* Disable clicking */
+    }
+    .dropdown_icon { display: none !important; }
+    
+    /* Dropdown menu ALWAYS visible and flattened on mobile */
     .dropdown_menu {
         position: static;
         transform: none;
@@ -397,32 +425,46 @@ img {
         background: transparent;
         border: none;
         box-shadow: none;
-        padding: 0 0 0 1rem;
+        padding: 0;
         margin-top: 0;
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        visibility: hidden;
-        transition: all 0.4s ease;
-    }
-    
-    .nav_item.dropdown.active-dropdown .dropdown_menu {
-        max-height: 1000px;
+        max-height: none;
         opacity: 1;
         visibility: visible;
-        padding: 1rem 0 1rem 1rem;
-        border-left: 2px solid var(--first-color);
-        margin-left: 1rem;
-        margin-top: 0.5rem;
+        transition: none;
     }
     
-    .nav_item.dropdown.active-dropdown .dropdown_icon { transform: rotate(180deg); color: var(--first-color); }
-
-    .dropdown_item { padding: 0.75rem 0; gap: 12px; }
+    .dropdown_item { 
+        padding: 0.5rem 0; 
+        gap: 1rem; 
+        display: flex;
+        align-items: center;
+        border-radius: 0;
+    }
     .dropdown_item:hover { background: transparent; }
-    .dropdown_item-icon { width: 36px; height: 36px; font-size: 1rem; border-radius: 8px; }
-    .dropdown_item-title { font-size: 1rem; }
-    .dropdown_item-desc { font-size: 0.85rem; display: none; }
+    
+    /* The light gray rounded box for the icon (from the screenshot) */
+    .nav_icon_box { 
+        width: 40px; 
+        height: 40px; 
+        background-color: #f3f4f6; 
+        border-radius: 8px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        color: #4b5563;
+        font-size: 1.1rem;
+        border: none;
+        box-shadow: none;
+        flex-shrink: 0;
+    }
+    
+    .dropdown_item-title { 
+        font-size: 1rem; 
+        color: #1f2937; 
+        font-weight: 500; 
+    }
+    
+    .dropdown_item-desc { display: none; }
     
     .nav_mobile_footer {
         display: block;
