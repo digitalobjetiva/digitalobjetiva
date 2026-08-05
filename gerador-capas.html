@@ -13,7 +13,6 @@
         :root {
             --first-color: #0EA5E9;
             --title-color: #F1F5F9;
-            --text-color: #94A3B8;
             --body-color: #060a12;
             --container-bg: #0b1220;
         }
@@ -26,107 +25,87 @@
         }
 
         body {
-            background-color: #1e293b; /* Fundo escuro em volta do quadro */
+            background-color: #1e293b;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 2rem;
             gap: 2rem;
         }
 
-        /* O Quadro Principal de 1080x1080 */
-        .canvas-1080 {
-            width: 1080px;
-            height: 1080px;
-            background-color: var(--body-color);
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            /* Zoom-out visual para caber em telas menores, mas mantém 1080p originais para o print */
-            transform: scale(0.6);
-            transform-origin: top center;
-            margin-bottom: -432px; /* Compensa o espaço que o scale reduz visualmente */
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-
-        /* O Card interno (inspirado no site) */
-        .service-card {
-            width: 920px;
-            height: 920px;
-            background: var(--container-bg);
-            border: 3px solid var(--first-color);
-            border-radius: 40px;
-            padding: 80px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card-icon {
-            font-size: 110px;
-            color: var(--first-color);
-            margin-bottom: 50px;
-        }
-
-        .card-title {
-            font-size: 72px;
-            color: var(--title-color);
-            font-weight: 600;
-            margin-bottom: 40px;
-            line-height: 1.2;
-        }
-
-        .card-desc {
-            font-size: 42px;
-            color: var(--text-color);
-            line-height: 1.6;
-            font-weight: 400;
-            max-width: 65%; /* Deixa um grande espaço na direita para o avatar */
-        }
-
-        .card-cta {
-            font-size: 38px;
-            color: var(--first-color);
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-top: auto;
-        }
-
-        /* Espaço tracejado para você posicionar o Avatar no Canva/Photoshop depois */
-        .avatar-space {
-            position: absolute;
-            bottom: 60px;
-            right: 60px;
-            width: 350px;
-            height: 600px;
-            border: 4px dashed rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 28px;
-            font-weight: 500;
-            padding: 20px;
-        }
-
-        /* Barra de Controle (Fora da imagem gerada) */
+        /* Barra de Controle (Fora da imagem) */
         .controls {
             background: #0f172a;
-            padding: 1.5rem 3rem;
+            padding: 2rem;
             border-radius: 20px;
             display: flex;
-            gap: 2rem;
-            align-items: center;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 900px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             z-index: 10;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            color: #94A3B8;
+            font-weight: 500;
+        }
+
+        .control-group input {
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1.2rem;
+            outline: none;
+        }
+        
+        .control-group input:focus {
+            border-color: var(--first-color);
+        }
+
+        /* Grid de seleção de ícones */
+        .icon-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover { background: rgba(255,255,255,0.1); }
+        .icon-btn.selected {
+            border-color: var(--first-color);
+            color: var(--first-color);
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
         }
 
         .btn {
@@ -143,98 +122,154 @@
             align-items: center;
             gap: 10px;
         }
+        .btn:hover { background: #0284c7; }
 
-        .btn:hover {
-            background: #0284c7;
+        /* O Quadro Principal de 1080x1080 */
+        .canvas-1080 {
+            width: 1080px;
+            height: 1080px;
+            background-color: var(--body-color);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(0.6); /* Reduz visualmente na tela */
+            transform-origin: top center;
+            margin-bottom: -432px; /* Compensa o espaço que o scale reduz */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 2px solid rgba(255,255,255,0.2);
-            color: white;
+        /* O Card interno (inspirado no site) */
+        .service-card {
+            width: 920px;
+            height: 920px;
+            background: var(--container-bg);
+            border: 3px solid var(--first-color);
+            border-radius: 40px;
+            padding: 100px 80px; /* Padding generoso */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Alinha o conteúdo no topo */
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
         }
-        
-        .btn-outline:hover {
-            background: rgba(255,255,255,0.1);
+
+        .card-icon {
+            font-size: 120px;
+            color: var(--first-color);
+            margin-bottom: 60px;
+        }
+
+        .card-title {
+            font-size: 80px;
+            color: var(--title-color);
+            font-weight: 600;
+            line-height: 1.2;
+            max-width: 90%;
         }
 
     </style>
 </head>
 <body>
 
-    <!-- Botões de Controle -->
+    <!-- Painel de Controle -->
     <div class="controls">
-        <h2 style="color: white; font-size: 1.5rem; margin-right: 1rem;">Gerador de Capa</h2>
-        <button class="btn btn-outline" onclick="toggleAvatarSpace()">
-            <i class="fa-solid fa-eye-slash"></i> Ocultar Borda do Avatar
-        </button>
-        <button class="btn" onclick="downloadImage()">
-            <i class="fa-solid fa-download"></i> Baixar Capa 1080x1080
-        </button>
+        <h2 style="color: white; font-size: 1.8rem; text-align: center; margin-bottom: 1rem;">Personalizar Capa</h2>
+        
+        <div class="control-group">
+            <label>Título do Serviço</label>
+            <input type="text" id="title-input" value="Suporte Remoto" oninput="updateCard()">
+        </div>
+
+        <div class="control-group">
+            <label>Selecione o Ícone</label>
+            <div class="icon-selector" id="icon-selector">
+                <!-- Ícones injetados via JS -->
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn" onclick="downloadImage()">
+                <i class="fa-solid fa-download"></i> Baixar Capa 1080x1080
+            </button>
+        </div>
     </div>
 
     <!-- Container da Imagem -->
     <div class="canvas-1080" id="capture-area">
         <div class="service-card">
-            
             <div class="card-icon">
-                <i class="fa-solid fa-headset"></i>
+                <i id="display-icon" class="fa-solid fa-headset"></i>
             </div>
             
-            <h1 class="card-title">Suporte Remoto</h1>
+            <h1 class="card-title" id="display-title">Suporte Remoto</h1>
             
-            <p class="card-desc">
-                Assistência técnica à distância para o seu computador.<br><br>
-                Diagnóstico, remoção de vírus, instalação de softwares e otimização de sistema, com rapidez e sem sair de casa.
-            </p>
-            
-            <div class="card-cta">
-                Agendar atendimento <i class="fa-solid fa-arrow-right"></i>
-            </div>
-
-            <!-- Espaço reservado para o Avatar -->
-            <div class="avatar-space" id="avatar-space">
-                Espaço para o<br>seu Avatar<br>Cartoon<br><br><span style="font-size: 20px; font-weight: 400;">(Oculte essa borda<br>antes de baixar)</span>
-            </div>
-
+            <!-- Resto do espaço (canto inferior direito) fica livre para o Avatar -->
         </div>
     </div>
 
     <script>
-        // Função para esconder a borda tracejada antes de baixar ou se quiser adicionar a arte em outro programa
-        function toggleAvatarSpace() {
-            const avatarSpace = document.getElementById('avatar-space');
-            if (avatarSpace.style.display === 'none') {
-                avatarSpace.style.display = 'flex';
-            } else {
-                avatarSpace.style.display = 'none';
-            }
+        const icons = [
+            'fa-solid fa-headset', 'fa-solid fa-laptop-medical', 'fa-solid fa-gamepad', 
+            'fa-solid fa-microchip', 'fa-solid fa-code', 'fa-solid fa-chart-line',
+            'fa-solid fa-bullhorn', 'fa-solid fa-file-invoice', 'fa-solid fa-screwdriver-wrench',
+            'fa-solid fa-building', 'fa-solid fa-circle-info', 'fa-solid fa-lightbulb',
+            'fa-solid fa-shield-halved', 'fa-solid fa-rocket', 'fa-solid fa-desktop',
+            'fa-brands fa-whatsapp', 'fa-brands fa-instagram', 'fa-brands fa-google'
+        ];
+
+        let selectedIcon = 'fa-solid fa-headset';
+
+        function initIcons() {
+            const selector = document.getElementById('icon-selector');
+            icons.forEach(iconClass => {
+                const btn = document.createElement('button');
+                btn.className = `icon-btn ${iconClass === selectedIcon ? 'selected' : ''}`;
+                btn.innerHTML = `<i class="${iconClass}"></i>`;
+                btn.onclick = () => selectIcon(iconClass, btn);
+                selector.appendChild(btn);
+            });
         }
 
-        // Função mágica para transformar o HTML em uma Imagem PNG e baixar!
+        function selectIcon(iconClass, btnElement) {
+            selectedIcon = iconClass;
+            document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            updateCard();
+        }
+
+        function updateCard() {
+            const titleVal = document.getElementById('title-input').value;
+            document.getElementById('display-title').innerText = titleVal || 'Seu Título Aqui';
+            document.getElementById('display-icon').className = selectedIcon;
+        }
+
         function downloadImage() {
             const captureArea = document.getElementById('capture-area');
-            
-            // Reverte o scale(0.6) para gerar a imagem na resolução completa de 1080p
             const originalTransform = captureArea.style.transform;
             captureArea.style.transform = 'scale(1)';
 
             html2canvas(captureArea, {
                 width: 1080,
                 height: 1080,
-                scale: 1, // 1 = resolução exata do tamanho do elemento (1080x1080)
+                scale: 1, 
                 backgroundColor: '#060a12'
             }).then(canvas => {
-                // Restaura o scale visual da tela
                 captureArea.style.transform = originalTransform;
-
-                // Cria o arquivo PNG
                 const link = document.createElement('a');
-                link.download = 'capa-suporte-remoto-whatsapp.png';
+                
+                // Trata o nome do arquivo com base no título atual
+                const titleStr = document.getElementById('title-input').value.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+                link.download = `capa-${titleStr || 'servico'}.png`;
+                
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             });
         }
+
+        // Inicia o app
+        initIcons();
     </script>
 </body>
 </html>
