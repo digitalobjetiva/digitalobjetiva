@@ -1714,19 +1714,6 @@ img {
 
 /* Mobile Dropdown styles (max-width: 968px) */
 @media screen and (max-width: 968px) {
-    .dropdown_menu {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        background: rgba(255, 255, 255, 0.02);
-        border: none;
-        margin: .5rem 0 .5rem 1rem;
-        padding: .5rem 0;
-        box-shadow: none;
-        min-width: auto;
-    }
-    
     .dropdown_menu li a {
         padding: .5rem 1rem;
         font-size: 1rem;
