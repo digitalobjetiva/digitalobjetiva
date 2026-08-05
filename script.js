@@ -14,6 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
         navToggle.addEventListener('click', () =>{
             navMenu.classList.toggle('show-menu');
             document.body.classList.toggle('no-scroll');
+            
+            // Toggle hamburger icon to X
+            const icon = navToggle.querySelector('i');
+            if (icon) {
+                if (navMenu.classList.contains('show-menu')) {
+                    icon.classList.remove('fa-bars-staggered');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars-staggered');
+                }
+            }
         });
     }
 
@@ -21,6 +33,15 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.forEach(n => n.addEventListener('click', () => {
         navMenu.classList.remove('show-menu');
         document.body.classList.remove('no-scroll');
+        
+        // Reset icon to hamburger
+        if(navToggle) {
+            const icon = navToggle.querySelector('i');
+            if(icon) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars-staggered');
+            }
+        }
     }));
 
     /* --- Mobile Dropdown Toggle --- */
