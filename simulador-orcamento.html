@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Orçamentos | Digital Objetiva</title>
+</head>
+<body>
+    <h1>Simulador de Orçamentos</h1>
+    <form id="calc">
+        <label><input type="checkbox" value="49.90"> CurrículoClick (R$ 49,90)</label><br>
+        <label><input type="checkbox" value="49.90"> Recuperação GOV.BR (R$ 49,90)</label><br>
+        <label><input type="checkbox" value="399.00"> Criação de Site (R$ 399,00)</label><br>
+        <button type="button" onclick="calcular()">Calcular Total</button>
+    </form>
+    <h2 id="total">Total: R$ 0,00</h2>
+    <script>
+        function calcular() {
+            let total = 0;
+            document.querySelectorAll('input:checked').forEach(e => total += parseFloat(e.value));
+            document.getElementById('total').innerText = 'Total: R$ ' + total.toFixed(2).replace('.', ',');
+        }
+    </script>
+</body>
+</html>
