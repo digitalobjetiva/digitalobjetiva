@@ -2014,16 +2014,19 @@ body.no-scroll { overflow: hidden; }
         box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
     }
     
-    /* Elemento giratorio (Luz neon) */
+    /* Elemento giratorio (Luz neon) otimizado para hardware acceleration */
     .nav_item.dropdown.active-dropdown .dropdown_menu::before, .dropdown.active-dropdown .dropdown_menu::before {
         content: '';
         position: absolute;
         top: 50%; left: 50%;
         width: 150%; height: 200%;
         background: conic-gradient(transparent, transparent, transparent, rgba(14, 165, 233, 1));
-        transform: translate(-50%, -50%) rotate(0deg);
+        transform: translate(-50%, -50%) rotate(0deg) translateZ(0);
         animation: neon-spin 1.5s linear infinite;
         z-index: -2;
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
     }
     
     /* Fundo escuro interno cobrindo o meio do giratorio, sobrando so as bordas */
@@ -2034,16 +2037,18 @@ body.no-scroll { overflow: hidden; }
         background: rgba(11, 18, 32, 0.98);
         border-radius: 10px;
         z-index: -1;
+        transform: translateZ(0);
     }
     
     /* Garantir que o texto dos links fiquem acima do fundo escuro */
     .nav_item.dropdown.active-dropdown .dropdown_menu > li {
         position: relative;
         z-index: 1;
+        transform: translateZ(0);
     }
 }
 
 @keyframes neon-spin {
-    0% { transform: translate(-50%, -50%) rotate(0deg); }
-    100% { transform: translate(-50%, -50%) rotate(360deg); }
+    0% { transform: translate(-50%, -50%) rotate(0deg) translateZ(0); }
+    100% { transform: translate(-50%, -50%) rotate(360deg) translateZ(0); }
 }
