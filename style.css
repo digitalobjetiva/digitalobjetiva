@@ -1979,39 +1979,38 @@ body.no-scroll { overflow: hidden; }
         background: rgba(8, 17, 31, 0.98) !important;
     }
 }
- 
- / *   F I X :   O v e r r i d e   c o n f l i c t i n g   m o b i l e   d r o p d o w n   p o s i t i o n s   * /  
- @ m e d i a   s c r e e n   a n d   ( m a x - w i d t h :   9 6 8 p x )   {  
-         . n a v _ i t e m   . d r o p d o w n _ m e n u   {  
-                 p o s i t i o n :   s t a t i c   ! i m p o r t a n t ;  
-                 t r a n s f o r m :   n o n e   ! i m p o r t a n t ;  
-                 w i d t h :   1 0 0 %   ! i m p o r t a n t ;  
-                 b o x - s i z i n g :   b o r d e r - b o x ;  
-         }  
- }  
-  
- / *   F I X :   F o r c e   M o b i l e   A c c o r d i o n   a n d   D i s a b l e   H o v e r   * /  
- @ m e d i a   s c r e e n   a n d   ( m a x - w i d t h :   9 6 8 p x )   {  
-         . d r o p d o w n _ m e n u ,   . n a v _ i t e m   . d r o p d o w n _ m e n u   {  
-                 p o s i t i o n :   s t a t i c   ! i m p o r t a n t ;  
-                 t r a n s f o r m :   n o n e   ! i m p o r t a n t ;  
-                 w i d t h :   1 0 0 %   ! i m p o r t a n t ;  
-                 m a x - h e i g h t :   0 ;  
-                 o p a c i t y :   0   ! i m p o r t a n t ;  
-                 v i s i b i l i t y :   h i d d e n   ! i m p o r t a n t ;  
-                 o v e r f l o w :   h i d d e n ;  
-                 t r a n s i t i o n :   m a x - h e i g h t   0 . 3 s   e a s e ,   o p a c i t y   0 . 3 s   e a s e ;  
-                 m a r g i n - t o p :   0   ! i m p o r t a n t ;  
-                 p a d d i n g - t o p :   0   ! i m p o r t a n t ;  
-                 p a d d i n g - b o t t o m :   0   ! i m p o r t a n t ;  
-         }  
-         / *   O   h o v e r   n a t i v o   b u g a   n o   t o u c h   d o   m o b i l e ,   e n t a o   d e s a t i v a m o s .   U s a m o s   a p e n a s   a   c l a s s e   a t i v a   v i a   J S .   * /  
-         . n a v _ i t e m . d r o p d o w n . a c t i v e - d r o p d o w n   . d r o p d o w n _ m e n u ,   . d r o p d o w n . a c t i v e - d r o p d o w n   . d r o p d o w n _ m e n u   {  
-                 m a x - h e i g h t :   1 0 0 0 p x ;  
-                 o p a c i t y :   1   ! i m p o r t a n t ;  
-                 v i s i b i l i t y :   v i s i b l e   ! i m p o r t a n t ;  
-                 p a d d i n g - t o p :   1 r e m   ! i m p o r t a n t ;  
-                 p a d d i n g - b o t t o m :   1 r e m   ! i m p o r t a n t ;  
-         }  
- }  
- 
+
+/* FIX: Force Mobile Dropdowns and Restore Tech Border */
+@media screen and (max-width: 968px) {
+    /* Tech border effect on mobile menu */
+    .nav_menu {
+        border-left: 1px solid rgba(14, 165, 233, 0.4);
+        box-shadow: -10px 0 30px rgba(14, 165, 233, 0.15) !important;
+    }
+
+    /* Disable hover opening on mobile to prevent sticky touch states */
+    .dropdown_menu, .nav_item.dropdown .dropdown_menu {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-height: 0;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box;
+    }
+    
+    /* O hover nativo buga no touch do mobile, entao desativamos. Usamos apenas a classe ativa via JS. */
+    .nav_item.dropdown.active-dropdown .dropdown_menu, .dropdown.active-dropdown .dropdown_menu {
+        max-height: 1000px;
+        opacity: 1 !important;
+        visibility: visible !important;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+        margin-top: 0.5rem !important;
+    }
+}

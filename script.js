@@ -50,14 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle.addEventListener('click', (e) => {
             e.preventDefault();
             const parent = toggle.parentElement;
-            
-            // Accordion behavior: close other dropdowns first
-            if(!parent.classList.contains('active-dropdown')){
-                document.querySelectorAll('.nav_item.dropdown').forEach(item => {
-                    item.classList.remove('active-dropdown');
-                });
-            }
-            
             parent.classList.toggle('active-dropdown');
         });
     });
