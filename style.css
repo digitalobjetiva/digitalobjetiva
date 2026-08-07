@@ -2015,3 +2015,21 @@ body.no-scroll { overflow: hidden; }
         box-shadow: 0 0 20px rgba(14, 165, 233, 0.15) !important;
     }
 }
+
+
+/* --- Responsive Price Badge --- */
+.price-badge {
+    display: inline-block;
+    max-width: 100%;
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--first-color);
+    padding: clamp(0.4rem, 2vw, 0.6rem) clamp(0.8rem, 4vw, 1.2rem);
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+    border: 1px solid var(--first-color);
+    text-align: center;
+    white-space: normal;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
