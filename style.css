@@ -2115,7 +2115,7 @@ body.no-scroll { overflow: hidden; }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #fff;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2163,7 +2163,7 @@ body.no-scroll { overflow: hidden; }
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: #fff;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
