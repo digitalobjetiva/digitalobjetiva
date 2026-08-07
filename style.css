@@ -1982,12 +1982,6 @@ body.no-scroll { overflow: hidden; }
 
 /* FIX: Force Mobile Dropdowns and Restore Tech Border */
 @media screen and (max-width: 968px) {
-    /* Tech border effect on mobile menu */
-    .nav_menu {
-        border-left: 1px solid rgba(14, 165, 233, 0.4);
-        box-shadow: -10px 0 30px rgba(14, 165, 233, 0.15) !important;
-    }
-
     /* Disable hover opening on mobile to prevent sticky touch states */
     .dropdown_menu, .nav_item.dropdown .dropdown_menu {
         position: static !important;
@@ -2002,6 +1996,8 @@ body.no-scroll { overflow: hidden; }
         padding-top: 0 !important;
         padding-bottom: 0 !important;
         box-sizing: border-box;
+        border: none;
+        box-shadow: none;
     }
     
     /* O hover nativo buga no touch do mobile, entao desativamos. Usamos apenas a classe ativa via JS. */
@@ -2012,5 +2008,10 @@ body.no-scroll { overflow: hidden; }
         padding-top: 1rem !important;
         padding-bottom: 1rem !important;
         margin-top: 0.5rem !important;
+        /* Efeito de Luz Azul (Neon) na Caixa do Submenu */
+        background: rgba(11, 18, 32, 0.95) !important;
+        border: 1px solid rgba(14, 165, 233, 0.4) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.15) !important;
     }
 }
