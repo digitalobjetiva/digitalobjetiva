@@ -54,45 +54,48 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* --- Scroll Header Background --- */
-    function scrollHeader(){
-        const header = document.getElementById('header');
-        // Quando o scroll for maior que 50px de altura, adiciona a classe scroll-header
-        if(this.scrollY >= 50) header.classList.add('scroll-header'); else header.classList.remove('scroll-header');
-    }
-    window.addEventListener('scroll', scrollHeader);
+    /* --- Optimized Scroll Events (requestAnimationFrame) --- */
+    let isScrolling = false;
 
-
-    /* --- Active Link Highlighting --- */
-    const sections = document.querySelectorAll('section[id]');
-
-    function scrollActive(){
+    function handleScroll() {
         const scrollY = window.pageYOffset;
+        
+        // 1. Scroll Header
+        const header = document.getElementById('header');
+        if(header) {
+            if(scrollY >= 50) header.classList.add('scroll-header'); 
+            else header.classList.remove('scroll-header');
+        }
 
-        sections.forEach(current =>{
+        // 2. Active Link Highlighting
+        const sections = document.querySelectorAll('section[id]');
+        sections.forEach(current => {
             const sectionHeight = current.offsetHeight;
             const sectionTop = current.offsetTop - 100;
             const sectionId = current.getAttribute('id');
-
             if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
                 document.querySelector('.nav_menu a[href*=' + sectionId + ']')?.classList.add('active');
-            }else{
+            } else {
                 document.querySelector('.nav_menu a[href*=' + sectionId + ']')?.classList.remove('active');
             }
         });
-    }
-    window.addEventListener('scroll', scrollActive);
 
-    /* --- Scroll Up --- */
-    function scrollUp(){
-        const scrollUp = document.getElementById('scroll-up');
-        if(this.scrollY >= 200) {
-            scrollUp?.classList.add('show-scroll');
-        } else {
-            scrollUp?.classList.remove('show-scroll');
+        // 3. Scroll Up
+        const scrollUpBtn = document.getElementById('scroll-up');
+        if(scrollUpBtn) {
+            if(scrollY >= 200) scrollUpBtn.classList.add('show-scroll');
+            else scrollUpBtn.classList.remove('show-scroll');
         }
+
+        isScrolling = false;
     }
-    window.addEventListener('scroll', scrollUp);
+
+    window.addEventListener('scroll', () => {
+        if (!isScrolling) {
+            window.requestAnimationFrame(handleScroll);
+            isScrolling = true;
+        }
+    }, { passive: true });
 
 
     /* --- Scroll Reveal Animations --- */
