@@ -2016,7 +2016,8 @@ body.no-scroll { overflow: hidden; }
         /* Remover fundo direto e borda fixa para dar espaco ao pseudo-elemento */
         background: transparent !important;
         border: none !important;
-        box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+        box-shadow: none;
+        animation: glow-fade 0.8s ease-out 1 forwards;
     }
     
     /* Elemento giratorio (Luz neon) otimizado para hardware acceleration */
@@ -2058,4 +2059,10 @@ body.no-scroll { overflow: hidden; }
     0% { transform: translate(-50%, -50%) rotate(0deg) translateZ(0); opacity: 1; }
     80% { opacity: 1; }
     100% { transform: translate(-50%, -50%) rotate(360deg) translateZ(0); opacity: 0; }
+}
+
+@keyframes glow-fade {
+    0% { box-shadow: 0 0 25px rgba(14, 165, 233, 0.4); }
+    80% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.15); }
+    100% { box-shadow: 0 0 0 rgba(14, 165, 233, 0); }
 }
