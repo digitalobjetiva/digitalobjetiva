@@ -2156,3 +2156,58 @@ body.no-scroll { overflow: hidden; }
     object-fit: contain;
     filter: none !important; /* Override the drop-shadow from earlier */
 }
+
+/* Spinning Neon Logo for Footer */
+.footer-logo-neon {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    padding: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border: 1px solid #fff;
+    flex-shrink: 0;
+    margin-bottom: 0.5rem;
+}
+
+.footer-logo-neon::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0%, transparent 60%, var(--first-color) 100%);
+    animation: spin-neon 3s linear infinite;
+    z-index: -1;
+}
+
+.footer-logo-neon::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    border-radius: 50%;
+    background: #0f172a;
+    z-index: -1;
+}
+
+.footer-logo-neon img {
+    width: 100%;
+    height: auto !important;
+    border-radius: 50%;
+    object-fit: contain;
+    filter: none !important;
+}
+
+/* Ensure the footer logo title and text align nicely if the logo is a block */
+.footer_logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.footer_logo .footer-logo-neon {
+    margin-bottom: 15px;
+}
