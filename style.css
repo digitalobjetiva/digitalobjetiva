@@ -2073,3 +2073,86 @@ body.no-scroll { overflow: hidden; }
 .accordion-title { font-weight: 700; color: var(--title-color); list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .accordion-content-text { color: var(--text-color); margin-top: 1rem; font-size: var(--small-font-size); }
 .premium-card { background: var(--glass-bg); padding: 2.5rem; border-radius: 1rem; border: 1px solid var(--glass-border); position: relative; transition: .4s; }
+
+/* Seguranca Box - Padronizacao para finais de pagina de servicos */
+.seguranca-box {
+    background: var(--container-color);
+    padding: 4rem 2rem;
+    border-radius: 2rem;
+    border: 1px solid var(--glass-border);
+    margin-top: 5rem;
+    text-align: center;
+}
+.seguranca-box h2 {
+    color: var(--title-color);
+    margin-bottom: 1rem;
+}
+.seguranca-box .seguranca-txt {
+    color: var(--text-color);
+    margin-bottom: 2rem;
+}
+
+
+/* Botao Padrao WhatsApp para alta conversao */
+.button-whatsapp {
+    background: #25D366 !important;
+    color: #fff !important;
+    border: none !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3) !important;
+    transition: 0.3s ease !important;
+}
+.button-whatsapp:hover {
+    background: #1ebc59 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4) !important;
+}
+
+
+/* Spinning Neon Logo for Nav */
+.nav-logo-neon {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    padding: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    border: 1px solid #fff;
+    flex-shrink: 0;
+}
+
+.nav-logo-neon::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0%, transparent 60%, var(--first-color) 100%);
+    animation: spin-neon 3s linear infinite;
+    z-index: -1;
+}
+
+.nav-logo-neon::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    border-radius: 50%;
+    background: #0f172a;
+    z-index: -1;
+}
+
+@keyframes spin-neon {
+    100% { transform: rotate(360deg); }
+}
+
+.nav-logo-neon img {
+    width: 100%;
+    height: auto !important;
+    border-radius: 50%;
+    object-fit: contain;
+    filter: none !important; /* Override the drop-shadow from earlier */
+}

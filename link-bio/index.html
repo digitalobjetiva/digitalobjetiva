@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links | Digital Objetiva</title>
+
+    <!-- Open Graph / WhatsApp / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://clicaevem.web.app/">
+    <meta property="og:title" content="Links | Digital Objetiva">
+    <meta property="og:description" content="Especialistas em Suporte de TI, Otimização de Sistemas e Soluções Digitais para Empresas e Autônomos.">
+    <meta property="og:image" content="https://clicaevem.web.app/img/og-image-square.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://clicaevem.web.app/">
+    <meta property="twitter:title" content="Links | Digital Objetiva">
+    <meta property="twitter:description" content="Especialistas em Suporte de TI, Otimização de Sistemas e Soluções Digitais para Empresas e Autônomos.">
+    <meta property="twitter:image" content="https://clicaevem.web.app/img/og-image-square.jpg">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --first-color: #0ea5e9;
+            --first-color-alt: #0284c7;
+            --first-color-dark: #0284c7;
+            --bg-body: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --btn-bg: #1e293b;
+        }
+
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --text-dark: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --btn-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Header with curved bottom */
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .header-aurora {
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(14,165,233,0.4) 0%, transparent 70%);
+            filter: blur(40px);
+        }
+
+        .header-aurora.right {
+            left: auto;
+            right: -50px;
+            background: radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 70%);
+        }
+
+        .curve-svg {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 0 1.5rem 2rem 1.5rem; /* Padding bottom extra para evitar cortes */
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1rem; /* Margem reduzida para subir a tela inteira */
+        }
+
+        /* Top Nav */
+        .top-nav {
+            position: absolute;
+            top: -3.5rem;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            color: #fff;
+        }
+
+        .top-nav span {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-nav i {
+            font-size: 1.5rem;
+        }
+
+        /* Logo Profile with spinning neon */
+        .profile-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 1.5rem;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            padding: 12px; /* Dar respiro para a logo dentro do círculo branco */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 2px solid #fff;
+        }
+
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent 0%, transparent 60%, var(--first-color) 100%);
+            animation: spin 3s linear infinite;
+            z-index: -1;
+        }
+        
+        .profile-container::after {
+            content: '';
+            position: absolute;
+            inset: 0px;
+            border-radius: 50%;
+            background: #0f172a;
+            z-index: -1;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-logo {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        /* Social Icons Row - Like the main site */
+        
+        /* Social Icons Row - Real Colors */
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .social-facebook { background: #1877F2; }
+        .social-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .social-whatsapp { background: #25D366; }
+        .social-youtube { background: #FF0000; }
+
+
+        /* Avatar Box removed - Just standing */
+        .avatar-showcase {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(14,165,233,0.3) 0%, transparent 70%);
+            filter: blur(20px);
+            z-index: 0;
+        }
+
+        .standing-avatar {
+            height: 180px;
+            z-index: 1;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+            transform: scale(1.15);
+            transform-origin: bottom center;
+        }
+
+        /* Main Links matching main site .button */
+        .links-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, var(--first-color), var(--first-color-alt));
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            border: none;
+            gap: 12px;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+            background: linear-gradient(135deg, var(--first-color-alt), var(--first-color));
+        }
+
+        .pill-btn.whatsapp {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .pill-btn.whatsapp:hover {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-left i {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+    
+        /* Floating Tech Icons */
+        .floating-icon {
+            position: absolute;
+            color: var(--first-color); opacity: 0.7;
+            font-size: 1.5rem;
+            animation: floatUpDown 5s ease-in-out infinite alternate;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.3));
+        }
+        
+        @keyframes floatUpDown {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-25px) rotate(5deg); }
+        }
+
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- Curved Header Background -->
+    <div class="header-bg">
+        <div class="header-aurora"></div>
+        <div class="header-aurora right"></div>
+        <svg class="curve-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#0f172a" fill-opacity="1" d="M0,192L1440,32L1440,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <div class="container">
+        <!-- Top Nav -->
+        
+
+        
+        <!-- Logo with Spinning Neon -->
+        <div class="profile-container">
+            <img src="img/logo.png" alt="Digital Objetiva Logo" class="profile-logo">
+        </div>
+
+        <!-- Info -->
+        <h1 class="title">Digital <span style="color: var(--first-color);">Objetiva</span></h1>
+        <p class="description">
+            Especialistas em <b style="color: var(--first-color);">Suporte de TI</b>, <b style="color: var(--first-color);">Otimização de Sistemas</b> e <b style="color: var(--first-color);">Soluções Digitais</b> para Empresas e Autônomos.
+        </p>
+
+        <!-- Social Icons Row (matching site buttons) -->
+        <div class="social-icons">
+            <a href="https://www.facebook.com/digitalobjetiva" class="social-icon social-facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/digitalobjetiva/" class="social-icon social-instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/5521970707616" class="social-icon social-whatsapp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.youtube.com/@digitalobjetiva" class="social-icon social-youtube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <!-- Avatar Showcase (No Box, Just Standing) -->
+        <div class="avatar-showcase">
+            <!-- Floating Tech Icons (Left) -->
+            <i class="fa-solid fa-laptop-code floating-icon" style="top: 20px; left: 5%; animation-delay: 0s;"></i>
+            <i class="fa-solid fa-server floating-icon" style="top: 70px; left: 15%; animation-delay: 1.2s;"></i>
+            <i class="fa-solid fa-microchip floating-icon" style="top: 120px; left: 0%; animation-delay: 2.5s;"></i>
+            <i class="fa-solid fa-database floating-icon" style="top: 170px; left: 10%; animation-delay: 3.8s;"></i>
+
+            <!-- Floating Tech Icons (Right) -->
+            <i class="fa-solid fa-network-wired floating-icon" style="top: 20px; right: 5%; animation-delay: 0.5s;"></i>
+            <i class="fa-solid fa-wifi floating-icon" style="top: 70px; right: 15%; animation-delay: 1.7s;"></i>
+            <i class="fa-solid fa-code-branch floating-icon" style="top: 120px; right: 0%; animation-delay: 3.1s;"></i>
+            <i class="fa-solid fa-cloud floating-icon" style="top: 170px; right: 10%; animation-delay: 4.4s;"></i>
+            <div class="avatar-glow"></div>
+            <img src="img/avatar-thiago.png" alt="Thiago Avatar" class="standing-avatar">
+        </div>
+
+        <!-- Main Action Buttons -->
+        <div class="links-wrapper">
+            <a href="https://www.digitalobjetiva.shop/" target="_blank" rel="noopener noreferrer" class="pill-btn highlight">
+                <div class="btn-left">
+                    <i class="fa-solid fa-globe"></i>
+                    Acessar o Site Oficial
+                </div>
+            </a>
+
+            <a href="https://wa.me/5521970707616" target="_blank" rel="noopener noreferrer" class="pill-btn whatsapp">
+                <div class="btn-left">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Falar no WhatsApp
+                </div>
+            </a>
+
+            <a href="https://www.digitalobjetiva.shop/curriculoclick.html" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                <div class="btn-left">
+                    <i class="fa-solid fa-file-signature"></i>
+                    Conhecer o CurrículoClick
+                </div>
+            </a>
+        
+        </div> <!-- End of links-wrapper -->
+        
+        <footer style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 1rem; margin-bottom: 1.5rem; width: 100%;">
+            &copy; 2026 Digital Objetiva. Todos os direitos reservados.
+        </footer>
+    </div>
+
+</body>
+</html>
