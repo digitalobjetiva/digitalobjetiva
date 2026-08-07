@@ -1979,3 +1979,14 @@ body.no-scroll { overflow: hidden; }
         background: rgba(8, 17, 31, 0.98) !important;
     }
 }
+ 
+ / *   F I X :   O v e r r i d e   c o n f l i c t i n g   m o b i l e   d r o p d o w n   p o s i t i o n s   * /  
+ @ m e d i a   s c r e e n   a n d   ( m a x - w i d t h :   9 6 8 p x )   {  
+         . n a v _ i t e m   . d r o p d o w n _ m e n u   {  
+                 p o s i t i o n :   s t a t i c   ! i m p o r t a n t ;  
+                 t r a n s f o r m :   n o n e   ! i m p o r t a n t ;  
+                 w i d t h :   1 0 0 %   ! i m p o r t a n t ;  
+                 b o x - s i z i n g :   b o r d e r - b o x ;  
+         }  
+ }  
+ 
