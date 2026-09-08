@@ -1,4 +1,77 @@
 User-agent: *
 Allow: /
 
+# ==============================================================================
+# PERMITIR EXPLICITAMENTE MOTORES DE BUSCA E INTELIGÊNCIAS ARTIFICIAIS (GEO / IA)
+# ==============================================================================
+
+# Google (Google Search, Gemini & AI Overviews)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing & Copilot
+User-agent: Bingbot
+Allow: /
+
+User-agent: BingPreview
+Allow: /
+
+# OpenAI (ChatGPT, SearchGPT, GPT-4o, GPT-5)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic (Claude 3, Claude 3.5, Claude Web)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Apple Intelligence & Siri
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI (Facebook, Instagram, WhatsApp IA, LLaMA)
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+# ByteDance (TikTok IA)
+User-agent: Bytespider
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# Common Crawl (Base universal para treino de LLMs)
+User-agent: CCBot
+Allow: /
+
+# ==============================================================================
+# SITEMAP E DADOS PARA MODELOS DE LINGUAGEM (LLMs / IAs)
+# ==============================================================================
 Sitemap: https://www.digitalobjetiva.shop/sitemap.xml
+# Padrão llms.txt para Inteligências Artificiais e Agentes de Busca
+# Documentação oficial: https://www.digitalobjetiva.shop/llms.txt
