@@ -68,16 +68,18 @@ const p05 = [];
 htmlFiles.forEach(file => {
   if (file === 'index.html') return; // Já incluído como '/'
 
+  const cleanSlug = file.replace('.html', '');
+
   if (priority09Files.has(file)) {
     p09.push({
-      loc: `${domain}/${file}`,
+      loc: `${domain}/${cleanSlug}`,
       lastmod: lastmod,
       changefreq: 'weekly',
       priority: '0.9'
     });
   } else if (priority05Files.has(file)) {
     p05.push({
-      loc: `${domain}/${file}`,
+      loc: `${domain}/${cleanSlug}`,
       lastmod: lastmod,
       changefreq: 'yearly',
       priority: '0.5'
@@ -85,7 +87,7 @@ htmlFiles.forEach(file => {
   } else {
     // Cidades e outras páginas de serviços
     p08.push({
-      loc: `${domain}/${file}`,
+      loc: `${domain}/${cleanSlug}`,
       lastmod: lastmod,
       changefreq: 'monthly',
       priority: '0.8'
