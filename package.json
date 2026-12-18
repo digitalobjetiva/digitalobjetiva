@@ -4,6 +4,12 @@
   "type": "module",
   "description": "ERP Digital Objetiva",
   "main": "index.html",
+  "scripts": {
+    "lint": "node --check script.js",
+    "typecheck": "node -e \"console.log('Static HTML/JS site - no TypeScript')\"",
+    "test": "node --check script.js",
+    "build": "echo Static site ready"
+  },
   "dependencies": {
     "@vercel/postgres": "^0.10.0"
   },
