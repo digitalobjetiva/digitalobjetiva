@@ -13,54 +13,89 @@ document.addEventListener('DOMContentLoaded', () => {
     if(navToggle){
         navToggle.addEventListener('click', () =>{
             navMenu.classList.toggle('show-menu');
+            document.body.classList.toggle('no-scroll');
+            
+            // Toggle hamburger icon to X
+            const icon = navToggle.querySelector('i');
+            if (icon) {
+                if (navMenu.classList.contains('show-menu')) {
+                    icon.classList.remove('fa-bars-staggered');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars-staggered');
+                }
+            }
         });
     }
 
     // Fechar menu ao clicar em um link (exceto o toggle do dropdown)
     navLinks.forEach(n => n.addEventListener('click', () => {
         navMenu.classList.remove('show-menu');
+        document.body.classList.remove('no-scroll');
+        
+        // Reset icon to hamburger
+        if(navToggle) {
+            const icon = navToggle.querySelector('i');
+            if(icon) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars-staggered');
+            }
+        }
     }));
 
+    /* --- Mobile Dropdown Toggle --- */
+    const dropdownToggles = document.querySelectorAll('.dropdown_toggle');
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parent = toggle.parentElement;
+            parent.classList.toggle('active-dropdown');
+        });
+    });
 
-    /* --- Scroll Header Background --- */
-    function scrollHeader(){
-        const header = document.getElementById('header');
-        // Quando o scroll for maior que 50px de altura, adiciona a classe scroll-header
-        if(this.scrollY >= 50) header.classList.add('scroll-header'); else header.classList.remove('scroll-header');
-    }
-    window.addEventListener('scroll', scrollHeader);
+    /* --- Optimized Scroll Events (requestAnimationFrame) --- */
+    let isScrolling = false;
 
-
-    /* --- Active Link Highlighting --- */
-    const sections = document.querySelectorAll('section[id]');
-
-    function scrollActive(){
+    function handleScroll() {
         const scrollY = window.pageYOffset;
+        
+        // 1. Scroll Header
+        const header = document.getElementById('header');
+        if(header) {
+            if(scrollY >= 50) header.classList.add('scroll-header'); 
+            else header.classList.remove('scroll-header');
+        }
 
-        sections.forEach(current =>{
+        // 2. Active Link Highlighting
+        const sections = document.querySelectorAll('section[id]');
+        sections.forEach(current => {
             const sectionHeight = current.offsetHeight;
             const sectionTop = current.offsetTop - 100;
             const sectionId = current.getAttribute('id');
-
             if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
                 document.querySelector('.nav_menu a[href*=' + sectionId + ']')?.classList.add('active');
-            }else{
+            } else {
                 document.querySelector('.nav_menu a[href*=' + sectionId + ']')?.classList.remove('active');
             }
         });
-    }
-    window.addEventListener('scroll', scrollActive);
 
-    /* --- Scroll Up --- */
-    function scrollUp(){
-        const scrollUp = document.getElementById('scroll-up');
-        if(this.scrollY >= 200) {
-            scrollUp?.classList.add('show-scroll');
-        } else {
-            scrollUp?.classList.remove('show-scroll');
+        // 3. Scroll Up
+        const scrollUpBtn = document.getElementById('scroll-up');
+        if(scrollUpBtn) {
+            if(scrollY >= 200) scrollUpBtn.classList.add('show-scroll');
+            else scrollUpBtn.classList.remove('show-scroll');
         }
+
+        isScrolling = false;
     }
-    window.addEventListener('scroll', scrollUp);
+
+    window.addEventListener('scroll', () => {
+        if (!isScrolling) {
+            window.requestAnimationFrame(handleScroll);
+            isScrolling = true;
+        }
+    }, { passive: true });
 
 
     /* --- Scroll Reveal Animations --- */
@@ -120,3 +155,63 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 });
+
+/* --- Cookie Consent LGPD --- */
+document.addEventListener('DOMContentLoaded', () => {
+    initCookieConsent();
+});
+
+function initCookieConsent() {
+    const consent = localStorage.getItem('cookie_consent');
+    if (consent === 'accepted') {
+        loadGoogleAnalytics();
+    } else if (!consent) {
+        showCookieBanner();
+    }
+}
+
+function loadGoogleAnalytics() {
+    const script1 = document.createElement('script');
+    script1.async = true;
+    script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-GN2RM4GVNP';
+    document.head.appendChild(script1);
+    
+    const script2 = document.createElement('script');
+    script2.innerHTML = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GN2RM4GVNP');
+    `;
+    document.head.appendChild(script2);
+}
+
+function showCookieBanner() {
+    const bannerHTML = `
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3><i class="fa-solid fa-cookie-bite" style="color: var(--first-color);"></i> Privacidade & Cookies</h3>
+                <p>Nós usamos cookies essenciais para o funcionamento do site e cookies analíticos para melhorar sua experiência. Escolha quais deseja permitir.</p>
+            </div>
+            <div class="cookie-buttons">
+                <a href="politica-de-cookies.html" class="cookie-btn cookie-link">Ver Política</a>
+                <button id="btn-reject-cookies" class="cookie-btn cookie-reject">Apenas Essenciais</button>
+                <button id="btn-accept-cookies" class="cookie-btn cookie-accept">Aceitar Todos</button>
+            </div>
+        </div>
+    </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', bannerHTML);
+
+    document.getElementById('btn-accept-cookies').addEventListener('click', () => {
+        localStorage.setItem('cookie_consent', 'accepted');
+        document.getElementById('cookie-banner').classList.add('hide');
+        loadGoogleAnalytics();
+    });
+
+    document.getElementById('btn-reject-cookies').addEventListener('click', () => {
+        localStorage.setItem('cookie_consent', 'rejected');
+        document.getElementById('cookie-banner').classList.add('hide');
+    });
+}

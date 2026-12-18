@@ -1,6 +1,97 @@
 User-agent: *
 Allow: /
-Disallow: /tmp/
-Disallow: /private/
 
-Sitemap: https://digitalobjetiva.shop/sitemap.xml
+# Diretórios e extensões privadas
+Disallow: /api/
+Disallow: /*.json$
+Allow: /manifest.json
+Allow: /img/favicon/site.webmanifest
+Disallow: /*.cjs$
+Disallow: /*.ps1$
+
+# ==============================================================================
+# PERMITIR EXPLICITAMENTE MOTORES DE BUSCA GLOBAIS (GOOGLE, BING, ETC.)
+# ==============================================================================
+
+# Google (Google Search, Gemini, Discover & AI Overviews)
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Googlebot-Video
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing, Copilot & MSN Search
+User-agent: Bingbot
+User-agent: BingPreview
+User-agent: msnbot
+User-agent: msnbot-media
+Allow: /
+
+# Yahoo! & DuckDuckGo
+User-agent: Slurp
+User-agent: DuckDuckBot
+Allow: /
+
+# Baidu & Yandex
+User-agent: Baiduspider
+User-agent: YandexBot
+Allow: /
+
+# ==============================================================================
+# PERMITIR MODELOS DE INTELIGÊNCIA ARTIFICIAL E AGENTES DE PESQUISA (GEO / IA)
+# ==============================================================================
+
+# OpenAI (ChatGPT, SearchGPT, GPT-4o, GPT-5)
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic (Claude 3, Claude 3.5, Claude 3.7, Claude Web)
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity AI (Perplexity Search & Sonar)
+User-agent: PerplexityBot
+Allow: /
+
+# Apple Intelligence & Siri Knowledge
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI (Facebook, Instagram, WhatsApp IA, LLaMA)
+User-agent: meta-externalagent
+User-agent: FacebookBot
+Allow: /
+
+# ByteDance (TikTok IA)
+User-agent: Bytespider
+Allow: /
+
+# DeepSeek & Qwen
+User-agent: DeepSeekBot
+User-agent: QwenBot
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# Common Crawl (Treinamento e indexação semântica aberta)
+User-agent: CCBot
+User-agent: Diffbot
+Allow: /
+
+# ==============================================================================
+# SITEMAP, HOST E PROTOCOLO LLMS.TXT
+# ==============================================================================
+Host: https://www.digitalobjetiva.shop
+Sitemap: https://www.digitalobjetiva.shop/sitemap.xml
+
+# Padrão llms.txt para Inteligências Artificiais e Agentes de Busca Semântica
+# Documentação oficial: https://www.digitalobjetiva.shop/llms.txt
+# Versão completa: https://www.digitalobjetiva.shop/llms-full.txt

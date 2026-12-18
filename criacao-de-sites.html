@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -6,30 +6,22 @@
     <meta name="description" content="Criação de sites profissionais para MEI, autônomos e pequenas empresas. Sites rápidos, responsivos, com SEO local e botão de WhatsApp para gerar contatos.">
     <meta name="keywords" content="criação de sites profissionais, site para MEI, criação de sites RJ, site para pequena empresa, presença web, Digital Objetiva">
     <meta name="author" content="Digital Objetiva">
-    
+    <!-- Diretivas Avançadas de Indexação para Googlebot, Bingbot e IAs -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
     <meta property="og:title" content="Criação de Sites Profissionais | Digital Objetiva">
     <meta property="og:description" content="Sites profissionais, rápidos e preparados para transmitir confiança, aparecer no Google e receber contatos pelo WhatsApp.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://digitalobjetiva.shop/criacao-de-sites.html">
-    
+    <meta property="og:url" content="https://www.digitalobjetiva.shop/criacao-de-sites">
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Criação de Sites Profissionais | Digital Objetiva">
     <meta name="twitter:description" content="Site responsivo, rápido e com presença profissional para MEI, autônomos e pequenas empresas.">
-    <meta name="twitter:image" content="https://digitalobjetiva.shop/Logo/logodo.png">
-    <link rel="canonical" href="https://digitalobjetiva.shop/criacao-de-sites.html">
-
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GN2RM4GVNP"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-GN2RM4GVNP');
-    </script>
-
+    <meta name="twitter:image" content="https://www.digitalobjetiva.shop/Logo/logodo.png">
+    <link rel="canonical" href="https://www.digitalobjetiva.shop/criacao-de-sites">
     <title>Criação de Sites Profissionais para MEI e Empresas | Digital Objetiva</title>
-    
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,12 +30,12 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://digitalobjetiva.shop/index.html"
+        "item": "https://www.digitalobjetiva.shop/"
       },{
         "@type": "ListItem",
         "position": 2,
         "name": "Websites",
-        "item": "https://digitalobjetiva.shop/criacao-de-sites.html"
+        "item": "https://www.digitalobjetiva.shop/criacao-de-sites"
       }]
     }
     </script>
@@ -56,196 +48,415 @@
       "provider": {
         "@type": "LocalBusiness",
         "name": "Digital Objetiva",
-        "url": "https://digitalobjetiva.shop",
+        "url": "https://www.digitalobjetiva.shop",
         "telephone": "+5521970707616"
       },
       "areaServed": ["Brasil", "Rio de Janeiro", "Mangaratiba", "Itaguaí", "Angra dos Reis"],
       "description": "Criação de sites profissionais, responsivos, rápidos, com SEO local e botão de WhatsApp para gerar contatos."
     }
     </script>
-
-    <!-- Favicons -->
-    <link rel="shortcut icon" href="img/favicon/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
-    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0ea5e9">
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/cb81440751.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="img/favicon/favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon/favicon-48x48.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon/android-chrome-192x192.png?v=2">
+    <link rel="icon" type="image/png" sizes="512x512" href="img/favicon/android-chrome-512x512.png?v=2">
+    <link rel="manifest" href="img/favicon/site.webmanifest">
+    <link rel="help" href="/llms.txt">
 </head>
 <body class="js-loading">
-
-    <header class="header scroll-header" id="header">
+        <!-- Header / Navbar (Glassmorphism Sticky) -->
+        <!-- Header / Navbar (Glassmorphism Sticky) -->
+                                        <header class="header" id="header">
         <nav class="nav bd-grid">
             <div class="nav_logo">
-                <a href="index.html">
-                    <img src="Logo/logodo.png" alt="Digital Objetiva Logo" style="height: 30px; margin-right: 10px;">
+                <a href="/">
+                    <div class="nav-logo-neon">
+                        <img loading="lazy" src="Logo/logodo.png" alt="Digital Objetiva Logo na Costa Verde">
+                    </div>
                     <span>Digital <b>Objetiva</b></span>
                 </a>
             </div>
-            <div class="nav_menu">
-                <ul class="nav_list">
-                    <li class="nav_item"><a href="index.html" class="nav_link">Início</a></li>
-                    <li class="nav_item"><a href="index.html#servicos" class="nav_link">Soluções</a></li>
-                    <li class="nav_item"><a href="solucoes-empresas.html" class="nav_link">Empresas</a></li>
-                    <li class="nav_item dropdown">
-                        <a href="#" class="nav_link dropdown_toggle">Manutenções <i class="fa-solid fa-chevron-down dropdown_icon"></i></a>
-                        <ul class="dropdown_menu">
-                            <li><a href="manutencao-notebooks.html">Notebooks</a></li>
-                            <li><a href="manutencao-games-joysticks.html">Games</a></li>
-                            <li><a href="manutencao-placas-video.html">Placas de Vídeo</a></li>
-                            <li><a href="suporte-tecnico-remoto.html">Suporte Remoto</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav_item"><a href="curriculo-profissional-online.html" class="nav_link">CurrículoClick</a></li>
-                    <li class="nav_item"><a href="criacao-de-sites.html" class="nav_link">Websites</a></li>
-                    <li class="nav_item"><a href="presenca-web.html" class="nav_link">Presença Web</a></li>
-                    <li class="nav_item nav_item-cta"><a href="https://wa.me/5521970707616?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Digital%20Objetiva%20e%20quero%20um%20atendimento." class="nav_cta" target="_blank" rel="noopener">WhatsApp</a></li>
-                </ul>
+            <div class="nav_menu" id="nav-menu">
+                
+
+<ul class="nav_list">
+    <!-- SOBRE NÓS COMO PRIMEIRA OPÇÃO -->
+    <li class="nav_item"><a href="sobre-nos" class="nav_link"><div class="mobile_nav_icon_box"><i class="fa-solid fa-circle-info"></i></div><span>Sobre</span></a></li>
+    <li class="nav_item"><a href="curriculoclick" class="nav_link"><div class="mobile_nav_icon_box"><i class="fa-solid fa-file-lines"></i></div><span>CurrículoClick</span></a></li>
+
+    <!-- PARA VOCÊ -->
+    <li class="nav_item dropdown">
+        <a href="#" class="nav_link dropdown_toggle" aria-haspopup="true" aria-expanded="false">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="mobile_nav_icon_box"><i class="fa-solid fa-user"></i></div>
+                <span>Para Você</span>
+            </div> 
+            <i class="fa-solid fa-chevron-down dropdown_icon"></i>
+        </a>
+        <div class="dropdown_menu">
+            <a href="recuperacao-gov-br" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-id-card"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Conta GOV.BR</span>
+                    <span class="dropdown_item-desc">Recuperação e nível Ouro/Prata</span>
+                </div>
+            </a>
+            <a href="suporte-tecnico-remoto" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-headset"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Suporte Remoto Pessoal</span>
+                    <span class="dropdown_item-desc">Otimização de PC e foco Gamer</span>
+                </div>
+            </a>
+            <a href="servicos-digitais" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-bolt"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Serviços Expressos</span>
+                    <span class="dropdown_item-desc">Detran, IRPF, MEI, CPF e Serasa</span>
+                </div>
+            </a>
+        </div>
+    </li>
+
+    <!-- PARA SUA EMPRESA -->
+    <li class="nav_item dropdown">
+        <a href="#" class="nav_link dropdown_toggle" aria-haspopup="true" aria-expanded="false">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="mobile_nav_icon_box"><i class="fa-solid fa-building"></i></div>
+                <span>Para Sua Empresa</span>
+            </div> 
+            <i class="fa-solid fa-chevron-down dropdown_icon"></i>
+        </a>
+        <div class="dropdown_menu">
+            <a href="solucoes-empresas" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Suporte de TI & Remoto</span>
+                    <span class="dropdown_item-desc">Advogados, PJe/Tokens e estabilidade</span>
+                </div>
+            </a>
+            <a href="criacao-de-sites" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-laptop-code"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Websites & Cardápios</span>
+                    <span class="dropdown_item-desc">Institucionais, landing pages e menus</span>
+                </div>
+            </a>
+            <a href="presenca-web" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Google & Redes Sociais</span>
+                    <span class="dropdown_item-desc">Google Maps, Meta Ads e identidade</span>
+                </div>
+            </a>
+            <a href="solucoes-empresas" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-cogs"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Sistemas & Automação</span>
+                    <span class="dropdown_item-desc">Gestão comercial e integração de IA</span>
+                </div>
+            </a>
+            <a href="planos-mensais-de-ti" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-handshake"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Planos Mensais de TI</span>
+                    <span class="dropdown_item-desc">Contratos preventivos de TI</span>
+                </div>
+            </a>
+        </div>
+    </li>
+
+    <!-- MANUTENÇÃO DE HARDWARE -->
+    <li class="nav_item dropdown">
+        <a href="#" class="nav_link dropdown_toggle" aria-haspopup="true" aria-expanded="false">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="mobile_nav_icon_box"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <span>Manutenção</span>
+            </div> 
+            <i class="fa-solid fa-chevron-down dropdown_icon"></i>
+        </a>
+        <div class="dropdown_menu">
+            <a href="manutencao-notebooks" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-laptop-medical"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Notebooks</span>
+                    <span class="dropdown_item-desc">Placa-mãe, BIOS, solda BGA e telas</span>
+                </div>
+            </a>
+            <a href="manutencao-games-joysticks" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Videogames & Controles</span>
+                    <span class="dropdown_item-desc">Limpeza, drift 3D e portas HDMI</span>
+                </div>
+            </a>
+            <a href="manutencao-placas-video" class="dropdown_item">
+                <div class="nav_icon_box"><i class="fa-solid fa-microchip"></i></div>
+                <div class="dropdown_item-text">
+                    <span class="dropdown_item-title">Placas de Vídeo (GPUs)</span>
+                    <span class="dropdown_item-desc">Pasta térmica, reballing e circuitos</span>
+                </div>
+            </a>
+        </div>
+    </li>
+    
+    <!-- CURRÍCULOCLICK NO PRINCIPAL -->
+    <li class="nav_item"><a href="/#contato" class="nav_link"><div class="mobile_nav_icon_box"><i class="fa-solid fa-envelope"></i></div><span>Contato</span></a></li>
+</ul>
+
+
+            </div>
+            <div class="nav_right">
+                <a href="https://wa.me/5521970707616?text=Olá!%20Vim%20pelo%20site%20da%20Digital%20Objetiva%20e%20quero%20um%20atendimento." class="nav_cta nav_cta_desktop" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp" style="margin-right: 5px;"></i> WhatsApp
+                </a>
+                <div class="nav_toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" role="button" tabindex="0">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </div>
             </div>
         </nav>
     </header>
-
-    <main class="l-main">
+        <main class="l-main">
         <section class="section subpage-hero" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(30, 41, 59, 0.05) 100%);">
-            <div class="bd-grid">
-                <i class="fa-solid fa-code-merge" style="font-size: 3rem; color: var(--first-color); margin-bottom: 2rem; display: block;"></i>
-                <span class="section-subtitle">Sua Empresa na Vitrine do Mundo</span>
-                <h1 style="font-size: var(--biggest-font-size); margin-bottom: 1rem;">Criação de <b>Sites Baratos e Profissionais</b></h1>
-                <p style="max-width: 700px; margin: 0 auto 2.5rem;">Crie sua presença digital com quem entende de performance. Sites focados em conversão, 100% responsivos e otimizados para o Google, perfeitos para profissionais liberais, MEI e novos negócios.</p>
-                <div style="margin-bottom: 2rem;">
-                    <span style="background: rgba(14, 165, 233, 0.1); color: var(--first-color); padding: 0.6rem 1.2rem; border-radius: 0.5rem; font-weight: 700; font-size: 1.1rem; border: 1px solid var(--first-color);">
-                        🚀 Projetos a partir de <b>R$ 299,00</b> no Pix
+            <div class="bd-grid text-center" style="text-align: center;"> 
+                <div style="margin-bottom: 1.2rem; display: flex; justify-content: center;">
+                    <span class="tech-tag tag-purple" style="font-size: 0.85rem; padding: 0.45rem 1.2rem; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.15);">
+                        <i class="fa-solid fa-building"></i> STARTUP DE TECNOLOGIA & INOVAÇÃO B2B
                     </span>
                 </div>
-                <a href="https://wa.me/5521970707616?text=Quero%20um%20or%C3%A7amento%20para%20meu%20site%21" class="button">
-                    <i class="fa-solid fa-rocket"></i> Solicitar Orçamento Grátis
-                </a>
-                <p style="font-size: 0.85rem; margin-top: 1.5rem; color: var(--text-color); opacity: 0.8;">
-                    <i class="fa-solid fa-code"></i> Desenvolvimento moderno em HTML/CSS para carga ultrarrápida no Google.
-                </p>
+                <i class="fa-solid fa-code-merge" style="font-size: 3rem; color: var(--first-color); margin-bottom: 2rem; display: block;"></i>
+                <span class="section-subtitle">Digital Objetiva — Tecnologia pensada para quem não entende de tecnologia</span>
+                <h1 style="font-size: var(--biggest-font-size); margin-bottom: 1rem;">Desenvolvimento Web <b>Orientado a Conversão</b></h1>
+                <p style="max-width: 700px; margin: 0 auto 2.5rem;">Sites institucionais e landing pages projetados para gerar leads qualificados — não apenas "estar online". Stack moderna (Next.js/React), Core Web Vitals, LGPD-ready, CTA WhatsApp nativo.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://wa.me/5521970707616" class="button">Solicitar Proposta Técnica</a>
+                    <a href="#cases" class="button button-ghost">Ver Cases</a>
+                </div>
             </div>
         </section>
-
+        <!-- Arquitetura de Conversão -->
         <section class="section">
             <div class="bd-grid">
                 <div class="section-title_container center">
-                    <h2 class="section-title">Por que ter um <b> Site Profissional?</b></h2>
-                    <p class="section-description">O mercado mudou. Se você não está no Google, você não existe.</p>
+                    <h2 class="section-title">Arquitetura de <b>Conversão</b></h2>
+                    <p class="section-description">Cada elemento do site é pensado para conduzir o visitante ao contato.</p>
                 </div>
-
                 <div class="servicos_grid" style="margin-top: 3rem;">
                     <div class="servico-card">
-                        <div class="servico_icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                        <h3>100% Responsivo</h3>
-                        <p>Seu site abrirá de forma impecável em celulares, tablets e notebooks.</p>
+                        <div class="servico_icon"><i class="fa-solid fa-eye"></i></div>
+                        <h3>Above-the-fold Estratégico</h3>
+                        <p>Proposta de valor clara + CTA WhatsApp visível nos primeiros 3 segundos. Copywriting direcionado (framework PAS/AIDA por segmento).</p>
                     </div>
                     <div class="servico-card">
-                        <div class="servico_icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                        <h3>Otimizado (SEO)</h3>
-                        <p>Estrutura preparada para que o Google encontre seu negócio facilmente.</p>
+                        <div class="servico_icon"><i class="fa-solid fa-star"></i></div>
+                        <h3>Prova Social Integrada</h3>
+                        <p>Cases reais, depoimentos com nome/cargo, selos de certificação, contadores de resultados. Credibilidade imediata.</p>
                     </div>
                     <div class="servico-card">
-                        <div class="servico_icon"><i class="fa-solid fa-bolt"></i></div>
-                        <h3>Alta Velocidade</h3>
-                        <p>Ninguém gosta de site lento. Carregamento instantâneo para não perder clientes.</p>
+                        <div class="servico_icon"><i class="fa-solid fa-wpforms"></i></div>
+                        <h3>Formulários Inteligentes</h3>
+                        <p>Qualificação de lead embutida + integração nativa CRM/WhatsApp. Não perdemos nenhum contato.</p>
+                    </div>
+                    <div class="servico-card">
+                        <div class="servico_icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Tracking Completo</h3>
+                        <p>GA4 + Meta Pixel + Server-side events + CAPI. Mensuração real de ROI por canal.</p>
                     </div>
                 </div>
-
-                <!-- Comparativo -->
-                <div class="seguranca-box" style="background: var(--container-color); padding: 4rem 2rem; border-radius: 2rem; margin-top: 6rem; border: 1px solid var(--glass-border);">
-                    <h2 style="margin-bottom: 2rem; text-align: center;">Diferenciais da Digital Objetiva</h2>
+            </div>
+        </section>
+        <!-- Performance -->
+        <section class="section" style="background: rgba(14, 165, 233, 0.03);">
+            <div class="bd-grid">
+                <div class="section-title_container center">
+                    <h2 class="section-title">Mobile-First & <b>Performance Enterprise</b></h2>
+                    <p class="section-description">O site mais rápido da sua categoria — medido, não prometido.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div style="background: var(--glass-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--glass-border);">
+                        <i class="fa-solid fa-gauge-high" style="font-size: 2rem; color: var(--first-color); margin-bottom: 1rem;"></i>
+                        <h4>Core Web Vitals</h4>
+                        <p style="margin-top: 0.5rem; font-size: var(--small-font-size); color: var(--text-color);">LCP < 2.5s | CLS < 0.1 | INP < 200ms. Testado em 15+ viewports (iPhone SE → Desktop 4K). PWA Ready (instalável, offline-capable).</p>
+                    </div>
+                    <div style="background: var(--glass-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--glass-border);">
+                        <i class="fa-brands fa-react" style="font-size: 2rem; color: var(--first-color); margin-bottom: 1rem;"></i>
+                        <h4>Stack Moderna</h4>
+                        <p style="margin-top: 0.5rem; font-size: var(--small-font-size); color: var(--text-color);">Next.js 14+ (App Router, RSC, Streaming, ISR) | React 18 | TypeScript | Tailwind CSS | Edge CDN Global (latência < 50ms BR).</p>
+                    </div>
+                    <div style="background: var(--glass-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--glass-border);">
+                        <i class="fa-solid fa-images" style="font-size: 2rem; color: var(--first-color); margin-bottom: 1rem;"></i>
+                        <h4>Otimização de Assets</h4>
+                        <p style="margin-top: 0.5rem; font-size: var(--small-font-size); color: var(--text-color);">Imagens AVIF/WebP com lazy-loading, blur-placeholders, responsive images. Bundle Analysis (tree-shaking, code-splitting, zero JS desnecessário).</p>
+                    </div>
+                    <div style="background: var(--glass-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--glass-border);">
+                        <i class="fa-solid fa-shield-halved" style="font-size: 2rem; color: var(--first-color); margin-bottom: 1rem;"></i>
+                        <h4>LGPD & Segurança</h4>
+                        <p style="margin-top: 0.5rem; font-size: var(--small-font-size); color: var(--text-color);">Banner cookies, política privacidade, termo uso, CSP, HSTS, headers de segurança. LGPD by design desde o primeiro commit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- O Que Está Incluso -->
+        <section class="section">
+            <div class="bd-grid">
+                <div class="seguranca-box" style="background: var(--container-color); padding: 4rem 2rem; border-radius: 2rem; border: 1px solid var(--glass-border);">
+                    <h2 style="margin-bottom: 2rem; text-align: center;">O que está Incluso (Sem Surpresas)</h2>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
                          <div style="padding: 1.5rem; border-left: 4px solid var(--first-color);">
-                            <h4>FOCO EM CONVERSÃO</h4>
-                            <p>Não criamos apenas "sites bonitos", criamos máquinas de vendas com CTAs estratégicos.</p>
+                            <h4>HOSPEDAGEM GERENCIADA</h4>
+                            <p>Vercel/Cloudflare Edge, SSL, backups automáticos, monitoramento uptime 99.9%.</p>
                          </div>
                          <div style="padding: 1.5rem; border-left: 4px solid var(--first-color);">
-                            <h4>SUPORTE DIRETO</h4>
-                            <p>Nada de tickets demorados. Fale diretamente conosco via WhatsApp sempre que precisar.</p>
+                            <h4>GOOGLE MEU NEGÓCIO</h4>
+                            <p>Configuração completa: NAP consistente, categorias, fotos, posts iniciais, Q&A.</p>
                          </div>
                          <div style="padding: 1.5rem; border-left: 4px solid var(--first-color);">
-                            <h4>PREÇO ACESSÍVEL</h4>
-                            <p>Planos especiais para MEI e pequenas empresas que estão começando agora.</p>
+                            <h4>CTA WHATSAPP FLUTUANTE</h4>
+                            <p>Botão fixo em todas as páginas + link direto no rodapé + QR Code no desktop.</p>
                          </div>
-                    </div>
-                    <div style="margin-top: 3rem; text-align: center;">
-                         <a href="https://wa.me/5521970707616" class="button">Fazer meu Site agora</a>
+                         <div style="padding: 1.5rem; border-left: 4px solid var(--first-color);">
+                            <h4>ALTERAÇÕES VIA WHATSAPP</h4>
+                            <p>Textos, imagens, cores, seções — você pede, a gente faz. Incluso no plano mensal.</p>
+                         </div>
+                         <div style="padding: 1.5rem; border-left: 4px solid var(--first-color);">
+                            <h4>RELATÓRIOS MENSAIS</h4>
+                            <p>Tráfego, leads, origem, conversão, Core Web Vitals. Entregue no WhatsApp.</p>
+                         </div>
+                         <div style="padding: 1.5rem; border-left: 4px solid var(--first-color);">
+                            <h4>SUPORTE PRIORITÁRIO</h4>
+                            <p>SLA resposta < 2h úteis. Plantão emergencial fora de horário via WhatsApp.</p>
+                         </div>
                     </div>
                 </div>
-                
-                <!-- FAQ -->
-                <div style="margin-top: 6rem;">
-                    <h2 class="section-title center">Dúvidas Frequentes</h2>
-                    <div class="faq-container" style="margin-top: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
-                        <div style="background: var(--glass-bg); padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem; border: 1px solid var(--glass-border);">
-                            <h4 style="color: var(--first-color);">Quanto tempo demora?</h4>
-                            <p>Um site institucional simples fica pronto entre 7 a 15 dias úteis após a entrega de todo o conteúdo.</p>
-                        </div>
-                        <div style="background: var(--glass-bg); padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem; border: 1px solid var(--glass-border);">
-                            <h4 style="color: var(--first-color);">Preciso pagar mensalidade?</h4>
-                            <p>Apenas a hospedagem e o domínio anual. O valor da criação é pago uma única vez.</p>
-                        </div>
-                        <div style="background: var(--glass-bg); padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem; border: 1px solid var(--glass-border);">
-                            <h4 style="color: var(--first-color);">O site já vem com e-mail profissional?</h4>
-                            <p>Sim! Configuramos seu e-mail (ex: contato@suaempresa.com) para passar mais credibilidade.</p>
-                        </div>
+            </div>
+        </section>
+        <!-- Segmentos Atendidos -->
+        <section class="section" id="cases">
+            <div class="bd-grid">
+                <div class="section-title_container center">
+                    <h2 class="section-title">Segmentos <b>Atendidos</b></h2>
+                </div>
+                <div class="social_content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div class="social_card">
+                        <div class="social_icon-top"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Profissionais Liberais</h3>
+                        <p>Advogados, contadores, médicos, dentistas, arquitetos, engenheiros, consultores.</p>
                     </div>
+                    <div class="social_card">
+                        <div class="social_icon-top"><i class="fa-solid fa-store"></i></div>
+                        <h3>MEI & Pequenas Empresas</h3>
+                        <p>Comércio local, prestadores de serviço, indústrias leves, startups early-stage.</p>
+                    </div>
+                    <div class="social_card">
+                        <div class="social_icon-top"><i class="fa-solid fa-notes-medical"></i></div>
+                        <h3>Clínicas & Consultórios</h3>
+                        <p>Agendamento online, whatsapp direto, LGPD health-ready, Google Meu Negócio saúde.</p>
+                    </div>
+                    <div class="social_card">
+                        <div class="social_icon-top"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3>Advocacia & Contabilidade</h3>
+                        <p>PJe/e-SAJ ready, certificado digital, áreas de atuação, artigos, casos de sucesso.</p>
+                    </div>
+                    <div class="social_card">
+                        <div class="social_icon-top"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h3>E-commerces de Nicho</h3>
+                        <p>Catálogo otimizado, checkout simplificado, pixel/CAPI, recuperação carrinho.</p>
+                    </div>
+                    <div class="social_card">
+                        <div class="social_icon-top"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h3>Startups Early-Stage</h3>
+                        <p>Landing page MVP, validação de oferta, captação leads, integração CRM.</p>
+                    </div>
+                </div>
+                <div class="cta-center" style="margin-top: 4rem; text-align: center;">
+                    <a    href="https://wa.me/5521970707616" class="button button-whatsapp">Falar com um Especialista Agora</a>
                 </div>
             </div>
         </section>
     </main>
-
     <footer class="footer">
-        <div class="bd-grid footer_container">
-            <div class="footer_logo">
-                <img src="Logo/logodo.png" alt="Digital Objetiva Logo">
-                <span>Digital <b>Objetiva</b></span>
-                <p>Tecnologia simples para o dia a dia.</p>
-            </div>
-            <div class="footer_links">
+            <div class="bd-grid footer_container">
+                <div class="footer_logo">
+                    <div class="nav-logo-neon">
+                        <img loading="lazy" src="Logo/logodo.png" alt="Digital Objetiva Logo na Costa Verde">
+                    </div>
+                    <span>Digital <b>Objetiva</b></span>
+                    <p>Desenvolvendo tecnologia para quem não entende de tecnologia!</p>
+                </div>
+                <div class="footer_links">
                     <h3>Soluções</h3>
                     <ul>
-                        <li><a href="index.html#servicos">Serviços digitais</a></li>
-                        <li><a href="solucoes-empresas.html">Empresas & IA</a></li>
-                        <li><a href="manutencao-notebooks.html">Reparo de Notebooks</a></li>
-                        <li><a href="manutencao-games-joysticks.html">Reparo de Games</a></li>
-                        <li><a href="manutencao-placas-video.html">Placas de Vídeo</a></li>
-                        <li><a href="curriculo-profissional-online.html">CurrículoClick</a></li>
-                        <li><a href="criacao-de-sites.html">Criação de sites</a></li>
-                        <li><a href="suporte-tecnico-remoto.html">Suporte remoto</a></li>
-                        <li><a href="gestao-redes-sociais.html">Redes sociais</a></li>
-                        <li><a href="presenca-web.html">Presença web</a></li>
+                        <li><a href="#servicos">Serviços digitais</a></li>
+                        <li><a href="solucoes-empresas">Empresas & IA</a></li>
+                        <li><a href="planos-mensais-de-ti">Planos Mensais de TI</a></li>
+                        <li><a href="manutencao-notebooks">Reparo de Notebooks</a></li>
+                        <li><a href="manutencao-games-joysticks">Reparo de Games</a></li>
+                        <li><a href="manutencao-placas-video">Placas de Vídeo</a></li>
+                        <li><a href="curriculoclick">CurrículoClick</a></li>
+                        <li><a href="criacao-de-sites">Criação de sites</a></li>
+                        <li><a href="suporte-tecnico-remoto">Suporte remoto</a></li>
+                        <li><a href="gestao-redes-sociais">Redes sociais</a></li>
+                        <li><a href="presenca-web">Presença web</a></li>
                     </ul>
                 </div>
-            <div class="footer_social">
-                <a href="https://wa.me/5521970707616" aria-label="Nosso WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://www.instagram.com/digitalobjetiva/" aria-label="Siga-nos no Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.threads.com/@digitalobjetiva" aria-label="Siga-nos no Threads" target="_blank"><i class="fa-brands fa-threads"></i></a>
-                <a href="https://www.facebook.com/digitalobjetiva" aria-label="Siga-nos no Facebook" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://share.google/UZz7PO2JwWeOipDxe" aria-label="Perfil do Google Meu Negócio" target="_blank"><i class="fa-brands fa-google"></i></a>
-                
-                <div class="footer_hours">
-                    <span class="footer_hours-title">Horário de Funcionamento</span>
-                    <span class="footer_hours-item">Seg a Sex: 09h às 19h | Sáb: 09h às 12h</span>
+                <div class="footer_links">
+                    <h3>Legal & Compliance</h3>
+                    <ul>
+                        <li><a href="faq">Dúvidas Frequentes (FAQ)</a></li>
+                        <li><a href="politica-de-privacidade">Política de Privacidade</a></li>
+                        <li><a href="termos-de-uso">Termos de Uso</a></li>
+                        <li><a href="politica-de-cookies">Política de Cookies</a></li>
+                        <li><a href="canal-de-etica">Canal de Ética</a></li>
+                    </ul>
+                </div>
+                <div class="footer_social">
+                    <h3>Canais oficiais</h3>
+                    <div class="footer_social-list">
+                        <a href="https://wa.me/5521970707616" aria-label="Nosso WhatsApp" target="_blank"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/digitalobjetiva/" aria-label="Siga-nos no Instagram"
+                            target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.threads.com/@digitalobjetiva" aria-label="Siga-nos no Threads"
+                            target="_blank"><i class="fa-brands fa-threads"></i></a>
+                        <a href="https://www.facebook.com/digitalobjetiva" aria-label="Siga-nos no Facebook"
+                            target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://share.google/UZz7PO2JwWeOipDxe" aria-label="Perfil do Google Meu Negócio"
+                            target="_blank"><i class="fa-brands fa-google"></i></a>
+                    </div>
+                    <div class="footer_hours">
+                        <span class="footer_hours-title">Horário de Funcionamento</span>
+                        <span class="footer_hours-item">Seg a Sex: 09h às 19h | Sáb e Dom: Plantão via WhatsApp</span>
+                    </div>
+                    <div class="footer_trust" style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span
+                            style="font-size: 0.7rem; background: rgba(255,255,255,0.05); padding: 0.3rem 0.6rem; border-radius: 0.3rem; border: 1px solid rgba(255,255,255,0.1);"><i
+                                class="fa-solid fa-lock" style="color: #4ade80;"></i> Site Seguro SSL</span>
+                        <span
+                            style="font-size: 0.7rem; background: rgba(255,255,255,0.05); padding: 0.3rem 0.6rem; border-radius: 0.3rem; border: 1px solid rgba(255,255,255,0.1);"><i
+                                class="fa-solid fa-shield-halved" style="color: #60a5fa;"></i> LGPD Compliant</span>
+                        <span
+                            style="font-size: 0.7rem; background: rgba(255,255,255,0.05); padding: 0.3rem 0.6rem; border-radius: 0.3rem; border: 1px solid rgba(255,255,255,0.1);"><i
+                                class="fa-brands fa-pix" style="color: #34d399;"></i> Pagamento Seguro</span>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="footer_copy">
-            &copy; 2026 Digital Objetiva. Todos os direitos reservados.
-        </div>
-    </footer>
-
+            <div class="footer_copy">
+                &copy; 2026 Digital Objetiva. Todos os direitos reservados.</div>
+        </footer>
     <!-- Scroll up -->
-    <a href="#" class="scrollup" id="scroll-up">
+    <a href="#" class="scrollup" id="scroll-up" aria-label="Voltar ao topo">
         <i class="fa-solid fa-arrow-up scrollup_icon"></i>
     </a>
-
     <script src="script.js"></script>
     <script src="whatsapp/whatsapp-widget.js"></script>
 </body>

@@ -100,14 +100,14 @@ estilo.innerHTML = `
   }
 
   .chat-body {
-    background-color: #e8f0eb;
+    background-color: #e5ddd5;
     padding: 15px;
     height: 180px;
     overflow-y: auto;
-    background-image: var(--chat-background-image);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center center;
+    background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+    background-repeat: repeat;
+    background-size: initial;
+    background-position: center;
   }
 
   .message {

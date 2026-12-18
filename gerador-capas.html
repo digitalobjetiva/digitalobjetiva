@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="description" content="Serviços profissionais e soluções de tecnologia em Gerador Capas com a Digital Objetiva. Especialistas em infraestrutura, redes e suporte corporativo.">
+    <meta charset="UTF-8">
+    <title>Gerador de Capas para WhatsApp</title>
+    <!-- Fonte e Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- html2canvas para salvar a imagem automaticamente -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --first-color: #0EA5E9;
+            --title-color: #F1F5F9;
+            --body-color: #0b1220; /* Cor real de fundo do site */
+            --container-bg: #0f172a; /* Fundo do card */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #1e293b; /* Fundo do editor, irrelevante para a imagem final */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            gap: 2rem;
+        }
+        /* Barra de Controle (Fora da imagem) */
+        .controls {
+            background: #0f172a;
+            padding: 2rem;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .control-group label {
+            color: #94A3B8;
+            font-weight: 500;
+        }
+        .control-group input {
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1.2rem;
+            outline: none;
+        }
+        .control-group input:focus {
+            border-color: var(--first-color);
+        }
+        .category-title {
+            color: #F1F5F9;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.25rem;
+        }
+        /* Grid de seleção de ícones */
+        .icon-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        /* Custom scrollbar para o seletor de ícones */
+        .icon-selector::-webkit-scrollbar { width: 8px; }
+        .icon-selector::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+        .icon-selector::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        .icon-selector::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .icon-btn:hover { background: rgba(255,255,255,0.1); }
+        .icon-btn.selected {
+            border-color: var(--first-color);
+            color: var(--first-color);
+            background: rgba(14, 165, 233, 0.1);
+        }
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            background: var(--first-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover { background: #0284c7; }
+        /* O Quadro Principal de 1080x1080 */
+        .canvas-1080 {
+            width: 1080px;
+            height: 1080px;
+            background-color: var(--body-color);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(0.6); /* Reduz visualmente na tela */
+            transform-origin: top center;
+            margin-bottom: -432px; /* Compensa o espaço que o scale reduz */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            padding: 80px; /* Margem em volta do card para a cor de fundo (body-color) aparecer corretamente */
+        }
+        /* O Card interno (inspirado no site) */
+        .service-card {
+            width: 100%;
+            height: 100%;
+            background: var(--container-bg);
+            border: 3px solid var(--first-color);
+            border-radius: 40px;
+            padding: 100px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .card-icon {
+            font-size: 130px;
+            color: var(--first-color);
+            margin-bottom: 60px;
+        }
+        .card-title {
+            font-size: 80px;
+            color: var(--title-color);
+            font-weight: 600;
+            line-height: 1.2;
+            max-width: 90%;
+        }
+    </style>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="img/favicon/favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon/favicon-48x48.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon/android-chrome-192x192.png?v=2">
+    <link rel="icon" type="image/png" sizes="512x512" href="img/favicon/android-chrome-512x512.png?v=2">
+    <link rel="manifest" href="img/favicon/site.webmanifest">
+    <link rel="canonical" href="https://www.digitalobjetiva.shop/gerador-capas">
+    <link rel="help" href="/llms.txt">
+    <!-- Diretivas Avançadas de Indexação para Googlebot, Bingbot e IAs -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+</head>
+<body>
+    <!-- Painel de Controle -->
+    <div class="controls">
+        <h2 style="color: white; font-size: 1.8rem; text-align: center; margin-bottom: 0.5rem;">Personalizar Capa</h2>
+        <div class="control-group">
+            <label>Título do Serviço</label>
+            <input type="text" id="title-input" value="Suporte Remoto" oninput="updateCard()">
+        </div>
+        <div class="control-group">
+            <label>Selecione o Ícone (Role para ver mais)</label>
+            <div id="icon-categories-container">
+                <!-- Injetado via JS -->
+            </div>
+        </div>
+        <div class="actions">
+            <button class="btn" onclick="downloadImage()">
+                <i class="fa-solid fa-download"></i> Baixar Capa 1080x1080
+            </button>
+        </div>
+    </div>
+    <!-- Container da Imagem (1080x1080 exatos) -->
+    <div class="canvas-1080" id="capture-area">
+        <div class="service-card">
+            <div class="card-icon">
+                <i id="display-icon" class="fa-solid fa-headset"></i>
+            </div>
+            <h1 class="card-title" id="display-title">Suporte Remoto</h1>
+        </div>
+    </div>
+    <script>
+        const iconCategories = {
+            "Redes Sociais & Contato": [
+                'fa-brands fa-whatsapp', 'fa-brands fa-instagram', 'fa-brands fa-facebook', 'fa-brands fa-youtube',
+                'fa-brands fa-tiktok', 'fa-brands fa-linkedin', 'fa-brands fa-x-twitter', 'fa-brands fa-telegram',
+                'fa-solid fa-headset', 'fa-solid fa-phone-volume', 'fa-solid fa-envelope', 'fa-solid fa-comments',
+                'fa-solid fa-user-headset', 'fa-solid fa-microphone', 'fa-solid fa-bell', 'fa-solid fa-handshake-angle'
+            ],
+            "Sistemas, Informática & TI": [
+                'fa-brands fa-windows', 'fa-brands fa-linux', 'fa-brands fa-apple', 'fa-brands fa-android', 'fa-brands fa-aws',
+                'fa-solid fa-computer', 'fa-solid fa-laptop-code', 'fa-solid fa-desktop', 'fa-solid fa-server', 
+                'fa-solid fa-microchip', 'fa-solid fa-memory', 'fa-solid fa-hard-drive', 'fa-solid fa-floppy-disk',
+                'fa-solid fa-window-maximize', 'fa-solid fa-code-branch', 'fa-solid fa-gears', 'fa-solid fa-network-wired', 
+                'fa-solid fa-wifi', 'fa-solid fa-sitemap', 'fa-solid fa-database', 'fa-solid fa-cloud-arrow-up', 
+                'fa-solid fa-shield-halved', 'fa-solid fa-bug', 'fa-solid fa-terminal'
+            ],
+            "Manutenção & Oficinas": [
+                'fa-solid fa-screwdriver-wrench', 'fa-solid fa-wrench', 'fa-solid fa-hammer', 'fa-solid fa-toolbox',
+                'fa-solid fa-gear', 'fa-solid fa-car', 'fa-solid fa-motorcycle', 'fa-solid fa-truck', 
+                'fa-solid fa-oil-can', 'fa-solid fa-car-battery', 'fa-solid fa-plug', 'fa-solid fa-charging-station', 
+                'fa-solid fa-gas-pump', 'fa-solid fa-key'
+            ],
+            "Serviços Digitais & Evolução": [
+                'fa-solid fa-chart-line', 'fa-solid fa-arrow-trend-up', 'fa-solid fa-seedling', 'fa-solid fa-stairs',
+                'fa-solid fa-person-walking-arrow-right', 'fa-solid fa-rocket', 'fa-solid fa-robot', 'fa-solid fa-globe', 
+                'fa-solid fa-code', 'fa-solid fa-mobile-screen', 'fa-solid fa-bullhorn', 'fa-solid fa-magnifying-glass', 
+                'fa-solid fa-paintbrush', 'fa-solid fa-palette', 'fa-solid fa-pen-nib', 'fa-solid fa-wand-magic-sparkles', 
+                'fa-solid fa-layer-group', 'fa-solid fa-crop'
+            ],
+            "Lojas & Varejo (Roupas, etc)": [
+                'fa-solid fa-shop', 'fa-solid fa-store', 'fa-solid fa-cart-shopping', 'fa-solid fa-bag-shopping',
+                'fa-solid fa-shirt', 'fa-solid fa-socks', 'fa-solid fa-shoe-prints', 'fa-solid fa-tags',
+                'fa-solid fa-barcode', 'fa-solid fa-cash-register', 'fa-solid fa-credit-card', 'fa-solid fa-wallet',
+                'fa-solid fa-box-open', 'fa-solid fa-truck-fast', 'fa-solid fa-gift'
+            ],
+            "Jurídico, Documentos & Corporativo": [
+                'fa-solid fa-scale-balanced', 'fa-solid fa-gavel', 'fa-solid fa-landmark', 'fa-solid fa-book-open-reader',
+                'fa-solid fa-file-invoice', 'fa-solid fa-file-contract', 'fa-solid fa-file-signature', 'fa-solid fa-file-pdf',
+                'fa-solid fa-file-word', 'fa-solid fa-id-card', 'fa-solid fa-address-card', 'fa-solid fa-building',
+                'fa-solid fa-user-tie', 'fa-solid fa-briefcase', 'fa-solid fa-stamp', 'fa-solid fa-chart-pie', 
+                'fa-solid fa-folder-open', 'fa-solid fa-copy', 'fa-solid fa-print'
+            ],
+            "Games & Diversão": [
+                'fa-solid fa-gamepad', 'fa-solid fa-headset', 'fa-solid fa-vr-cardboard', 'fa-solid fa-dice-d20',
+                'fa-solid fa-ghost', 'fa-solid fa-dragon', 'fa-solid fa-chess-knight', 'fa-solid fa-puzzle-piece',
+                'fa-solid fa-trophy', 'fa-solid fa-medal'
+            ],
+            "Saúde, Odonto & Estética": [
+                'fa-solid fa-tooth', 'fa-solid fa-syringe', 'fa-solid fa-stethoscope', 'fa-solid fa-heart-pulse',
+                'fa-solid fa-spa', 'fa-solid fa-scissors', 'fa-solid fa-leaf', 'fa-solid fa-user-doctor',
+                'fa-solid fa-user-nurse', 'fa-solid fa-hospital', 'fa-solid fa-pills', 'fa-solid fa-prescription',
+                'fa-solid fa-eye', 'fa-solid fa-glasses', 'fa-solid fa-mask', 'fa-solid fa-dna'
+            ],
+            "Hotelaria, Imóveis & Turismo": [
+                'fa-solid fa-hotel', 'fa-solid fa-bed', 'fa-solid fa-house', 'fa-solid fa-building-user',
+                'fa-solid fa-map-location-dot', 'fa-solid fa-location-dot', 'fa-solid fa-plane', 'fa-solid fa-plane-departure',
+                'fa-solid fa-bell-concierge', 'fa-solid fa-utensils', 'fa-solid fa-mug-hot', 'fa-solid fa-wine-glass',
+                'fa-solid fa-umbrella-beach', 'fa-solid fa-swimming-pool', 'fa-solid fa-suitcase', 'fa-solid fa-passport'
+            ],
+            "Educação & Outros": [
+                'fa-solid fa-graduation-cap', 'fa-solid fa-book', 'fa-solid fa-chalkboard-user', 'fa-solid fa-school',
+                'fa-solid fa-music', 'fa-solid fa-camera', 'fa-solid fa-video', 'fa-solid fa-star',
+                'fa-solid fa-heart', 'fa-solid fa-fire', 'fa-solid fa-bolt', 'fa-solid fa-crown'
+            ]
+        };
+        let selectedIcon = 'fa-solid fa-headset';
+        function initIcons() {
+            const container = document.getElementById('icon-categories-container');
+            for (const [categoryName, iconsArray] of Object.entries(iconCategories)) {
+                // Título da categoria
+                const title = document.createElement('div');
+                title.className = 'category-title';
+                title.innerText = categoryName;
+                container.appendChild(title);
+                // Div para os ícones da categoria
+                const selector = document.createElement('div');
+                selector.className = 'icon-selector';
+                iconsArray.forEach(iconClass => {
+                    const btn = document.createElement('button');
+                    btn.className = `icon-btn ${iconClass === selectedIcon ? 'selected' : ''}`;
+                    btn.innerHTML = `<i class="${iconClass}"></i>`;
+                    btn.onclick = () => selectIcon(iconClass, btn);
+                    selector.appendChild(btn);
+                });
+                container.appendChild(selector);
+            }
+        }
+        function selectIcon(iconClass, btnElement) {
+            selectedIcon = iconClass;
+            document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            updateCard();
+        }
+        function updateCard() {
+            const titleVal = document.getElementById('title-input').value;
+            document.getElementById('display-title').innerText = titleVal || 'Seu Título Aqui';
+            document.getElementById('display-icon').className = selectedIcon;
+        }
+        function downloadImage() {
+            const captureArea = document.getElementById('capture-area');
+            const originalTransform = captureArea.style.transform;
+            captureArea.style.transform = 'scale(1)'; // Reseta o zoom para gerar o canvas
+            html2canvas(captureArea, {
+                width: 1080,
+                height: 1080,
+                scale: 1, 
+                backgroundColor: '#0b1220' // Cor idêntica a --body-color do site
+            }).then(canvas => {
+                captureArea.style.transform = originalTransform; // Volta o zoom da interface
+                const link = document.createElement('a');
+                const titleStr = document.getElementById('title-input').value.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+                link.download = `capa-${titleStr || 'servico'}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+        // Inicia o app
+        initIcons();
+    </script>
+</body>
+</html>

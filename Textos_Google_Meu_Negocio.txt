@@ -1,0 +1,35 @@
+SERVIÇOS PARA O GOOGLE MEU NEGÓCIO
+==================================
+Copie os textos abaixo e cole diretamente na seção "Serviços" do seu Google Meu Negócio.
+
+--------------------------------------------------
+1. SERVIÇO: Conserto de Placa de Vídeo (GPU)
+DESCRIÇÃO: Assistência técnica especializada em reparo eletrônico avançado de placas de vídeo (NVIDIA e AMD) em Itaguaí e Mangaratiba. Solucionamos problemas de artefatos na tela, falta de vídeo e superaquecimento. Realizamos reparo em curto-circuito (VRM), reballing, troca de módulos de memória vRAM, desoxidação, substituição de thermal pads e testes de estresse em laboratório.
+
+--------------------------------------------------
+2. SERVIÇO: Reparo em Placa Mãe de Notebook
+DESCRIÇÃO: Conserto especializado de notebooks que não ligam ou apresentam curto-circuito na placa-mãe. Atendimento para Itaguaí, Mangaratiba e região. Fazemos regravação de BIOS, solda BGA, substituição de conectores Jack DC, limpeza interna completa e troca de componentes avariados, evitando que você precise comprar um equipamento novo.
+
+--------------------------------------------------
+3. SERVIÇO: Conserto de Videogames e Controles
+DESCRIÇÃO: Manutenção de consoles (PlayStation, Xbox) e reparo de joysticks em Itaguaí e Mangaratiba. Corrigimos analógicos com "drift", substituímos leitores ópticos, trocamos conectores HDMI danificados e realizamos limpeza preventiva com aplicação de pasta térmica de alta performance.
+
+--------------------------------------------------
+4. SERVIÇO: Sistemas Web e IA para Empresas
+DESCRIÇÃO: Criação de sistemas sob medida e automação de processos com Inteligência Artificial (IA) para empresas na região da Costa Verde. Desenvolvemos soluções focadas na redução drástica de custos operacionais, otimização de mão de obra e aumento da eficiência do seu negócio através da tecnologia.
+
+--------------------------------------------------
+5. SERVIÇO: Criação de Sites Profissionais e Presença Web
+DESCRIÇÃO: Desenvolvimento de sites modernos, rápidos e otimizados (SEO local) para prestadores de serviços, autônomos e empresas de Itaguaí e Mangaratiba. O serviço abrange integração com WhatsApp, design adaptável para celulares e configuração do Google Meu Negócio para atrair clientes da sua região.
+
+--------------------------------------------------
+6. SERVIÇO: Currículo Profissional Online (CurrículoClick)
+DESCRIÇÃO: Criação de currículo online moderno com link exclusivo para envio em processos seletivos. O serviço inclui um design premium, versão em PDF de alta qualidade e um botão de contato direto para o seu WhatsApp, destacando você no mercado de trabalho.
+
+--------------------------------------------------
+7. SERVIÇO: Suporte Técnico Remoto e Otimização Gamer
+DESCRIÇÃO: Atendimento técnico online e imediato para computadores e notebooks. Remoção de vírus, instalação de certificados digitais, formatação e otimização de sistema voltada para ganho de FPS e eliminação de lentidão e travamentos (foco em PCs Gamers e de uso profissional).
+
+--------------------------------------------------
+8. SERVIÇO: Serviços Digitais Administrativos e MEI
+DESCRIÇÃO: Assessoria digital rápida via WhatsApp. Resolvemos recuperação de contas GOV.BR (nível Prata/Ouro), declaração do Imposto de Renda, regularização completa de MEI (abertura, baixa, DAS) e consultas e agendamentos no Detran (IPVA, multas e licenciamento).
