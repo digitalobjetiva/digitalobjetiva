@@ -215,3 +215,16 @@ function showCookieBanner() {
         document.getElementById('cookie-banner').classList.add('hide');
     });
 }
+// --- Canais oficiais no rodapé (2026-12-19) ---
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.footer_social-list').forEach(el => {
+        el.innerHTML = [
+            ['https://wa.me/5521970707616','Nosso WhatsApp','fa-whatsapp'],
+            ['https://www.instagram.com/digitalobjetiva/','Siga-nos no Instagram','fa-instagram'],
+            ['https://www.youtube.com/@digitalobjetiva','Nosso canal no YouTube','fa-youtube'],
+            ['https://www.tiktok.com/@digitalobjetiva','Siga-nos no TikTok','fa-tiktok'],
+            ['https://www.facebook.com/digitalobjetiva','Siga-nos no Facebook','fa-facebook'],
+            ['https://share.google/UZz7PO2JwWeOipDxe','Perfil do Google Meu Negócio','fa-google']
+        ].map(([href,label,icon]) => `<a href="${href}" aria-label="${label}" target="_blank" rel="noopener"><i class="fa-brands ${icon}"></i></a>`).join('');
+    });
+});
