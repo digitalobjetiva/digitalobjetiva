@@ -164,16 +164,16 @@ document.addEventListener('DOMContentLoaded', () => {
 function initCookieConsent() {
     const consent = localStorage.getItem('cookie_consent');
     if (consent === 'accepted') {
-        loadGoogleAnalytics();
+        loadAnalytics();
     } else if (!consent) {
         showCookieBanner();
     }
 }
 
-function loadGoogleAnalytics() {
+function loadAnalytics() {
     const script1 = document.createElement('script');
     script1.async = true;
-    script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-GN2RM4GVNP';
+    script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-7F8KQ2E65Z';
     document.head.appendChild(script1);
     
     const script2 = document.createElement('script');
@@ -181,9 +181,42 @@ function loadGoogleAnalytics() {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-GN2RM4GVNP');
+      gtag('config', 'G-7F8KQ2E65Z');
     `;
     document.head.appendChild(script2);
+
+    // Meta Pixel (somente apos consentimento)
+    if (!window.fbq) {
+      window.fbq = function(){ window.fbq.callMethod ? window.fbq.callMethod.apply(window.fbq, arguments) : window.fbq.queue.push(arguments); };
+      window._fbq = window.fbq;
+      window.fbq.push = window.fbq;
+      window.fbq.loaded = true;
+      window.fbq.version = '2.0';
+      window.fbq.queue = [];
+      const pixelScript = document.createElement('script');
+      pixelScript.async = true;
+      pixelScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(pixelScript);
+      window.fbq('init', '1932103981292793');
+      window.fbq('track', 'PageView');
+    }
+    trackWhatsAppClicks();
+}
+
+function trackWhatsAppClicks() {
+    if (window.__whatsappTrackingBound) return;
+    window.__whatsappTrackingBound = true;
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"], a[href*="web.whatsapp.com/"]');
+        if (!link) return;
+        const params = {
+            event_category: 'engagement',
+            event_label: link.href,
+            page_path: window.location.pathname
+        };
+        if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', params);
+        if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: 'WhatsApp', page_path: window.location.pathname });
+    });
 }
 
 function showCookieBanner() {
@@ -207,7 +240,7 @@ function showCookieBanner() {
     document.getElementById('btn-accept-cookies').addEventListener('click', () => {
         localStorage.setItem('cookie_consent', 'accepted');
         document.getElementById('cookie-banner').classList.add('hide');
-        loadGoogleAnalytics();
+        loadAnalytics();
     });
 
     document.getElementById('btn-reject-cookies').addEventListener('click', () => {
