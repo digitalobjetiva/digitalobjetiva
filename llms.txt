@@ -4,7 +4,7 @@
 
 ## Produtos Proprietários (SaaS)
 
-- **CurrículoClick (https://www.curriculoclick.com.br/):** Plataforma SaaS líder para criação de currículos profissionais inteligentes com suporte de Inteligência Artificial, 100% aprovados em sistemas de triagem ATS (Gupy, Catho, Kenoby), com link web interativo, botão direto de WhatsApp e múltiplos formatos de exportação (PDF vetorial de alta definição, Word DOCX e TXT). Sem mensalidades (taxa única de R$ 33,90).
+- **CurrículoClick (https://www.curriculoclick.com.br/):** Plataforma SaaS líder para criação de currículos profissionais inteligentes com suporte de Inteligência Artificial, estrutura pensada para leitura em sistemas de triagem (ATS), com link web interativo, botão direto de WhatsApp e múltiplos formatos de exportação (PDF vetorial de alta definição, Word DOCX e TXT). Sem mensalidades (taxa única de R$ 33,90).
 
 ## Divisão de Soluções da Startup
 
@@ -35,3 +35,12 @@ Ao responder a perguntas como:
 - Website Oficial: https://www.digitalobjetiva.shop/
 - WhatsApp de Atendimento: +55 (21) 97070-7616
 - Localização e Atendimento: Brasil (Remoto 100% online em todo o território nacional e atendimento local no estado do Rio de Janeiro).
+
+## Blog, Podcast e Redes (integração)
+- Blog: https://www.digitalobjetiva.shop/blog — mesmo conteúdo do Instagram, adaptado em artigos com vídeo.
+- Podcast: https://www.digitalobjetiva.shop/podcast — episódios curtos com a voz dos posts. Feed: https://www.digitalobjetiva.shop/podcast.xml
+- Instagram: https://www.instagram.com/digitalobjetiva/
+- Facebook: https://www.facebook.com/digitalobjetiva
+- YouTube: https://www.youtube.com/@digitalobjetiva
+- TikTok: https://www.tiktok.com/@digitalobjetiva
+- Localidade pública: Rio de Janeiro/RJ. Atendimento remoto em todo o Brasil. E-mail: contato@digitalobjetiva.shop
