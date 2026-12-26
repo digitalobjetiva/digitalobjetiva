@@ -228,7 +228,7 @@ function showCookieBanner() {
                 <p>Nós usamos cookies essenciais para o funcionamento do site e cookies analíticos para melhorar sua experiência. Escolha quais deseja permitir.</p>
             </div>
             <div class="cookie-buttons">
-                <a href="politica-de-cookies.html" class="cookie-btn cookie-link">Ver Política</a>
+                <a href="/politica-de-cookies" class="cookie-btn cookie-link">Ver Política</a>
                 <button id="btn-reject-cookies" class="cookie-btn cookie-reject">Apenas Essenciais</button>
                 <button id="btn-accept-cookies" class="cookie-btn cookie-accept">Aceitar Todos</button>
             </div>
